@@ -40,7 +40,7 @@ $envVars = @(
   "NEXT_PUBLIC_GTM_ID=$GtmId",
   "NEXT_PUBLIC_GSC_VERIFICATION=$GscVerification",
   "NEXT_PUBLIC_ADSENSE_ID=$AdsenseId",
-  "GEMINI_MODEL=gemini-2.5-flash",
+  "GEMINI_MODEL=gemini-3.5-flash-lite",
   "FIREBASE_PROJECT_ID=$ProjectId"
 ) -join ","
 
