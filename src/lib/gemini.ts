@@ -191,7 +191,16 @@ export async function generatePostureRoutine(input: PostureDiagnosticInput): Pro
   }
 
   const ai = new GoogleGenAI({ apiKey });
-  const model = process.env.GEMINI_MODEL?.trim() || "gemini-3.5-flash-lite";
+  const primaryModel =
+    process.env.GEMINI_MODEL?.trim() || "gemini-3.5-flash-lite";
+  const candidateModels = Array.from(
+    new Set([
+      primaryModel,
+      "gemini-flash-lite-latest",
+      "gemini-3.1-flash-lite",
+      "gemini-flash-latest",
+    ])
+  );
 
   const painList = input.painAreas.map((area) => LABELS.painAreas[area]).join(", ");
 
@@ -212,74 +221,95 @@ Consignes strictes :
 - Inclus un avertissement clair rappelant que ces conseils ne remplacent pas un professionnel de santé.
 - Utilise un ton bienveillant, crédible et précis en français.`;
 
-  const response = await ai.models.generateContent({
-    model,
-    contents: prompt,
-    config: {
-      temperature: 0.4,
-      responseMimeType: "application/json",
-      responseSchema: {
-        type: Type.OBJECT,
-        properties: {
-          summary: { type: Type.STRING },
-          postureProfile: { type: Type.STRING },
-          vigilanceLevel: {
-            type: Type.STRING,
-            enum: ["Prévention", "Modéré", "Prioritaire"],
-          },
-          estimatedDurationMinutes: { type: Type.INTEGER },
-          exercises: {
-            type: Type.ARRAY,
-            items: {
-              type: Type.OBJECT,
-              properties: {
-                name: { type: Type.STRING },
-                targetArea: { type: Type.STRING },
-                duration: { type: Type.STRING },
-                frequency: { type: Type.STRING },
-                steps: {
-                  type: Type.ARRAY,
-                  items: { type: Type.STRING },
-                },
-                breathingTip: { type: Type.STRING },
-              },
-              required: [
-                "name",
-                "targetArea",
-                "duration",
-                "frequency",
-                "steps",
-                "breathingTip",
-              ],
-            },
-          },
-          ergonomicAdjustments: {
-            type: Type.ARRAY,
-            items: { type: Type.STRING },
-          },
-          medicalDisclaimer: { type: Type.STRING },
+  const requestConfig = {
+    temperature: 0.4,
+    responseMimeType: "application/json",
+    responseSchema: {
+      type: Type.OBJECT,
+      properties: {
+        summary: { type: Type.STRING },
+        postureProfile: { type: Type.STRING },
+        vigilanceLevel: {
+          type: Type.STRING,
+          enum: ["Prévention", "Modéré", "Prioritaire"],
         },
-        required: [
-          "summary",
-          "postureProfile",
-          "vigilanceLevel",
-          "estimatedDurationMinutes",
-          "exercises",
-          "ergonomicAdjustments",
-          "medicalDisclaimer",
-        ],
+        estimatedDurationMinutes: { type: Type.INTEGER },
+        exercises: {
+          type: Type.ARRAY,
+          items: {
+            type: Type.OBJECT,
+            properties: {
+              name: { type: Type.STRING },
+              targetArea: { type: Type.STRING },
+              duration: { type: Type.STRING },
+              frequency: { type: Type.STRING },
+              steps: {
+                type: Type.ARRAY,
+                items: { type: Type.STRING },
+              },
+              breathingTip: { type: Type.STRING },
+            },
+            required: [
+              "name",
+              "targetArea",
+              "duration",
+              "frequency",
+              "steps",
+              "breathingTip",
+            ],
+          },
+        },
+        ergonomicAdjustments: {
+          type: Type.ARRAY,
+          items: { type: Type.STRING },
+        },
+        medicalDisclaimer: { type: Type.STRING },
       },
+      required: [
+        "summary",
+        "postureProfile",
+        "vigilanceLevel",
+        "estimatedDurationMinutes",
+        "exercises",
+        "ergonomicAdjustments",
+        "medicalDisclaimer",
+      ],
     },
-  });
+  };
 
-  const text = response.text;
-  if (!text) {
-    throw new Error("EMPTY_GEMINI_RESPONSE");
+  let lastError: unknown;
+  for (const model of candidateModels) {
+    try {
+      const response = await ai.models.generateContent({
+        model,
+        contents: prompt,
+        config: requestConfig,
+      });
+
+      const text = response.text;
+      if (!text) {
+        throw new Error("EMPTY_GEMINI_RESPONSE");
+      }
+
+      const parsed = PostureRoutineSchema.parse(JSON.parse(text));
+      return {
+        routine: parsed,
+        source: "gemini",
+      };
+    } catch (error) {
+      lastError = error;
+      const status =
+        typeof error === "object" && error !== null && "status" in error
+          ? Number((error as { status?: unknown }).status)
+          : 0;
+      if (status !== 503 && status !== 429 && status !== 404) {
+        throw error;
+      }
+      console.warn(
+        `[Gemini] Modèle ${model} indisponible (${status}), bascule sur le modèle de secours...`
+      );
+    }
   }
 
-  const parsed = PostureRoutineSchema.parse(JSON.parse(text));
-  return {
-    routine: parsed,
-    source: "gemini",
-  };
+  throw lastError instanceof Error ? lastError : new Error("GEMINI_UNAVAILABLE");
 }
