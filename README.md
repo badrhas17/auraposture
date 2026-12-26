@@ -36,8 +36,9 @@ Ouvrez ensuite `http://localhost:3000`.
 3. **Importez le dépôt dans Vercel (plan Hobby gratuit)** :
    - Rendez-vous sur https://vercel.com/new et cliquez sur **Import** à côté de votre dépôt `auraposture`.
    - Framework détecté automatiquement : **Next.js** (aucune commande à modifier).
-   - Dans **Environment Variables**, ajoutez au minimum :
+   - Dans **Environment Variables**, ajoutez :
+     - `NEXT_PUBLIC_SITE_URL=https://auraposture.com`
      - `GEMINI_API_KEY` : votre clé API gratuite Google AI Studio (`https://aistudio.google.com/apikey`)
-     - *(Optionnel)* `NEXT_PUBLIC_SITE_URL`, `NEXT_PUBLIC_GA_MEASUREMENT_ID`, `NEXT_PUBLIC_GTM_ID`, `NEXT_PUBLIC_GSC_VERIFICATION`, `NEXT_PUBLIC_ADSENSE_ID`
+     - *(Optionnels)* `NEXT_PUBLIC_GA_MEASUREMENT_ID`, `NEXT_PUBLIC_GTM_ID`, `NEXT_PUBLIC_GSC_VERIFICATION`, `NEXT_PUBLIC_ADSENSE_ID`
      - *(Optionnel — Firebase Spark gratuit sans CB)* `FIREBASE_PROJECT_ID`, `FIREBASE_CLIENT_EMAIL`, `FIREBASE_PRIVATE_KEY`
 4. Cliquez sur **Deploy** : chaque `git push` sur `main` redéploiera automatiquement le site en production.

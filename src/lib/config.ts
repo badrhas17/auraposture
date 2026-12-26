@@ -1,17 +1,11 @@
+const DEFAULT_SITE_URL = "https://auraposture.com";
+
 function resolveSiteUrl(): string {
   const explicit = process.env.NEXT_PUBLIC_SITE_URL?.trim();
   if (explicit) {
     return explicit.replace(/\/+$/, "");
   }
-  const vercelProd = process.env.VERCEL_PROJECT_PRODUCTION_URL?.trim();
-  if (vercelProd) {
-    return `https://${vercelProd.replace(/^https?:\/\//, "").replace(/\/+$/, "")}`;
-  }
-  const vercelPreview = process.env.VERCEL_URL?.trim();
-  if (vercelPreview) {
-    return `https://${vercelPreview.replace(/^https?:\/\//, "").replace(/\/+$/, "")}`;
-  }
-  return "http://localhost:3000";
+  return DEFAULT_SITE_URL;
 }
 
 export const SITE_CONFIG = {
@@ -21,7 +15,7 @@ export const SITE_CONFIG = {
     "Guides pratiques basés sur les principes ergonomiques pour préserver votre dos, aménager votre poste de travail et améliorer votre posture au bureau, dans le sport et pendant le sommeil.",
   locale: "fr_FR",
   lang: "fr",
-  email: "contact@auraposture.fr",
+  email: "contact@auraposture.com",
   url: resolveSiteUrl(),
 } as const;
 
