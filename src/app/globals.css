@@ -1,0 +1,90 @@
+@import "tailwindcss";
+@plugin "@tailwindcss/typography";
+
+@theme inline {
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-display: var(--font-jakarta), ui-sans-serif, system-ui, -apple-system, sans-serif;
+
+  --color-canvas: #faf9f6;
+  --color-surface: #ffffff;
+  --color-surface-soft: #f3f5f1;
+  --color-border: #e2e7e1;
+
+  --color-sage-50: #f2f6f2;
+  --color-sage-100: #e3ece4;
+  --color-sage-200: #c7d9c9;
+  --color-sage-500: #5c7a5f;
+  --color-sage-600: #4a664d;
+  --color-sage-700: #3b533e;
+  --color-sage-900: #243326;
+
+  --color-ink-900: #1f2421;
+  --color-ink-700: #37413b;
+  --color-ink-500: #5c6760;
+}
+
+@layer base {
+  html {
+    background-color: var(--color-canvas);
+    color: var(--color-ink-900);
+    scroll-behavior: smooth;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+
+  body {
+    background-color: var(--color-canvas);
+    color: var(--color-ink-900);
+    font-family: var(--font-sans);
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+    letter-spacing: -0.02em;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-sage-600);
+    outline-offset: 2px;
+  }
+}
+
+/* Editorial prose overrides for MDX articles */
+.prose-auraposture {
+  --tw-prose-body: var(--color-ink-700);
+  --tw-prose-headings: var(--color-ink-900);
+  --tw-prose-links: var(--color-sage-700);
+  --tw-prose-bold: var(--color-ink-900);
+  --tw-prose-counters: var(--color-sage-600);
+  --tw-prose-bullets: var(--color-sage-500);
+  --tw-prose-hr: var(--color-border);
+  --tw-prose-quotes: var(--color-ink-900);
+  --tw-prose-quote-borders: var(--color-sage-500);
+  --tw-prose-th-borders: var(--color-border);
+  --tw-prose-td-borders: var(--color-border);
+}
+
+.prose-auraposture h2,
+.prose-auraposture h3 {
+  scroll-margin-top: 6rem;
+}
+
+.prose-auraposture a {
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+}
+
+.prose-auraposture table {
+  display: block;
+  overflow-x: auto;
+  border-collapse: collapse;
+}

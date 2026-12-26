@@ -1,0 +1,12 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Toutes les lectures et écritures (newsletter, diagnostics posture, commentaires)
+    // transitent exclusivement par les Route Handlers Next.js côté serveur via Firebase Admin SDK.
+    // L'accès direct depuis un client navigateur est donc totalement verrouillé par défaut.
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}
