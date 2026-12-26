@@ -64,7 +64,7 @@ export function NewsletterForm({
       setStatus("success");
       setMessage(
         data.message ||
-          "Merci ! Vous recevrez nos prochains guides ergonomiques chaque semaine."
+          "Merci ! Vous recevrez nos prochains guides ergonomiques chaque dimanche."
       );
       setEmail("");
     } catch {
@@ -76,28 +76,34 @@ export function NewsletterForm({
   return (
     <section
       aria-labelledby={`${emailInputId}-heading`}
-      className={`rounded-3xl border border-sage-200/80 bg-sage-50/90 ${
-        compact ? "p-6 sm:p-8" : "p-8 sm:p-12"
+      className={`relative overflow-hidden rounded-[2rem] border border-sage-500/20 bg-gradient-to-br from-sand/85 via-sand/55 to-sage-50 ${
+        compact ? "p-7 sm:p-10" : "p-8 sm:p-14"
       }`}
     >
-      <div className="mx-auto max-w-2xl">
-        <div className="inline-flex items-center gap-2 rounded-full bg-white px-3 py-1 text-xs font-medium text-sage-700 shadow-2xs">
-          <Mail className="h-3.5 w-3.5" aria-hidden="true" />
-          <span>Lettre hebdomadaire — Zéro spam</span>
-        </div>
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute -right-20 -top-20 h-64 w-64 rounded-full bg-sage-500/12 blur-3xl"
+      />
+
+      <div className="relative mx-auto max-w-2xl text-center">
+        <span className="glass-pill inline-flex items-center gap-2 rounded-full px-3.5 py-1.5 text-[11px] font-medium uppercase tracking-[0.18em] text-sage-600">
+          <Mail className="h-3.5 w-3.5" strokeWidth={1.6} aria-hidden="true" />
+          <span>Lettre du dimanche · Zéro spam</span>
+        </span>
 
         <h2
           id={`${emailInputId}-heading`}
-          className={`mt-4 font-display font-bold text-ink-900 ${
-            compact ? "text-xl sm:text-2xl" : "text-2xl sm:text-3xl"
+          className={`mt-5 font-serif font-medium leading-tight text-charcoal ${
+            compact ? "text-2xl sm:text-3xl" : "text-3xl sm:text-4xl"
           }`}
         >
-          1 routine dos + 1 conseil ergonomie chaque dimanche
+          Une routine dos &amp; un repère{" "}
+          <span className="italic text-sage-600">ergonomique</span> chaque semaine
         </h2>
 
-        <p className="mt-2.5 text-sm leading-relaxed text-ink-700 sm:text-base">
-          Des exercices courts de 5 minutes, des checklists de réglage de poste
-          et nos nouveaux dossiers vérifiés pour travailler sans tensions.
+        <p className="mx-auto mt-3.5 max-w-xl text-sm leading-relaxed text-warm-gray sm:text-base">
+          Des micro-pratiques de 5 minutes, des checklists de réglage de poste
+          et nos nouveaux dossiers vérifiés pour habiter vos journées sans tension.
         </p>
 
         {status === "success" ? (
@@ -105,7 +111,7 @@ export function NewsletterForm({
             id={statusId}
             role="status"
             aria-live="polite"
-            className="mt-6 flex items-start gap-3 rounded-2xl border border-sage-200 bg-white p-4 text-sm text-sage-900"
+            className="glass-card mx-auto mt-7 flex max-w-lg items-start gap-3 rounded-2xl p-4 text-left text-sm text-charcoal"
           >
             <CheckCircle2
               className="mt-0.5 h-5 w-5 shrink-0 text-sage-600"
@@ -119,7 +125,7 @@ export function NewsletterForm({
             method="POST"
             onSubmit={handleSubmit}
             aria-labelledby={`${emailInputId}-heading`}
-            className="mt-6 flex flex-col gap-3 sm:flex-row"
+            className="mx-auto mt-7 flex max-w-lg flex-col gap-3 sm:flex-row"
             noValidate
           >
             <label htmlFor={emailInputId} className="sr-only">
@@ -152,15 +158,15 @@ export function NewsletterForm({
               }}
               aria-invalid={status === "error" ? "true" : "false"}
               aria-describedby={status === "error" ? statusId : undefined}
-              className="min-h-12 flex-1 rounded-xl border border-border bg-white px-4 text-base text-ink-900 placeholder:text-ink-500/80 focus:border-sage-600 focus:outline-none user-invalid:border-red-600"
+              className="min-h-12 flex-1 rounded-full border border-charcoal/12 bg-white/85 px-5 text-base text-charcoal placeholder:text-warm-gray/80 focus:border-sage-600 focus:outline-none user-invalid:border-red-600"
             />
             <button
               type="submit"
               disabled={status === "submitting"}
-              className="inline-flex min-h-12 items-center justify-center gap-2 rounded-xl bg-sage-600 px-6 text-sm font-semibold text-white transition-colors hover:bg-sage-700 disabled:cursor-not-allowed disabled:opacity-60"
+              className="btn-primary min-h-12 shrink-0 px-6 disabled:cursor-not-allowed disabled:opacity-60"
             >
               <span>
-                {status === "submitting" ? "Inscription..." : "S'inscrire"}
+                {status === "submitting" ? "Inscription..." : "Rejoindre"}
               </span>
               <ArrowRight className="h-4 w-4" aria-hidden="true" />
             </button>
@@ -171,19 +177,19 @@ export function NewsletterForm({
           <p
             id={statusId}
             role="alert"
-            className="mt-3 flex items-center gap-1.5 text-xs font-medium text-red-700"
+            className="mt-3 inline-flex items-center gap-1.5 text-xs font-medium text-red-700"
           >
             <AlertCircle className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
             <span>{message}</span>
           </p>
         ) : null}
 
-        <p className="mt-3 text-xs text-ink-500">
+        <p className="mt-4 text-xs text-warm-gray">
           Désinscription en un clic. Vos données restent confidentielles
           conformément à notre{" "}
           <a
             href="/politique-de-confidentialite"
-            className="underline hover:text-sage-700"
+            className="underline decoration-sage-500/50 underline-offset-4 hover:text-sage-600"
           >
             politique de confidentialité
           </a>

@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Inter, Plus_Jakarta_Sans } from "next/font/google";
+import { Cormorant_Garamond, Plus_Jakarta_Sans } from "next/font/google";
 import Script from "next/script";
 import { GoogleAnalytics, GoogleTagManager } from "@next/third-parties/google";
 import { GOOGLE_INTEGRATIONS, SITE_CONFIG } from "@/lib/config";
@@ -8,16 +8,18 @@ import { Footer } from "@/components/layout/Footer";
 import { JsonLd } from "@/components/seo/JsonLd";
 import "./globals.css";
 
-const inter = Inter({
+const cormorantGaramond = Cormorant_Garamond({
   subsets: ["latin"],
   display: "swap",
-  variable: "--font-inter",
+  weight: ["400", "500", "600", "700"],
+  style: ["normal", "italic"],
+  variable: "--font-cormorant",
 });
 
 const plusJakartaSans = Plus_Jakarta_Sans({
   subsets: ["latin"],
   display: "swap",
-  weight: ["500", "600", "700"],
+  weight: ["400", "500", "600", "700"],
   variable: "--font-jakarta",
 });
 
@@ -95,12 +97,12 @@ export default function RootLayout({
   return (
     <html
       lang={SITE_CONFIG.lang}
-      className={`${inter.variable} ${plusJakartaSans.variable}`}
+      className={`${cormorantGaramond.variable} ${plusJakartaSans.variable}`}
     >
-      <body className="min-h-dvh flex flex-col bg-canvas text-ink-900 antialiased">
+      <body className="min-h-dvh flex flex-col bg-alabaster text-charcoal antialiased selection:bg-sage-100 selection:text-charcoal">
         <a
           href="#contenu-principal"
-          className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:rounded-lg focus:bg-sage-700 focus:px-4 focus:py-2 focus:text-sm focus:font-medium focus:text-white"
+          className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50 focus:rounded-full focus:bg-sage-600 focus:px-4 focus:py-2 focus:text-sm focus:font-medium focus:text-alabaster"
         >
           Aller au contenu principal
         </a>

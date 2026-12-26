@@ -48,13 +48,12 @@ export function TableOfContents({ headings }: TableOfContentsProps) {
 
   return (
     <>
-      {/* Sommaire mobile pliable natif (<details>) */}
-      <details className="mb-8 rounded-2xl border border-border bg-surface p-4 lg:hidden">
-        <summary className="flex cursor-pointer list-none items-center gap-2 font-display text-sm font-semibold text-ink-900">
-          <List className="h-4 w-4 text-sage-600" aria-hidden="true" />
+      <details className="glass-card mb-8 rounded-2xl p-4 lg:hidden">
+        <summary className="flex cursor-pointer list-none items-center gap-2 text-xs font-semibold uppercase tracking-[0.16em] text-sage-600">
+          <List className="h-4 w-4" aria-hidden="true" />
           <span>Sommaire de l&apos;article</span>
         </summary>
-        <nav aria-label="Sommaire de l'article" className="mt-3 border-t border-border pt-3">
+        <nav aria-label="Sommaire de l'article" className="mt-3 border-t border-charcoal/8 pt-3">
           <ul className="space-y-2 text-sm">
             {headings.map((heading) => (
               <li
@@ -63,7 +62,7 @@ export function TableOfContents({ headings }: TableOfContentsProps) {
               >
                 <a
                   href={`#${heading.id}`}
-                  className="block text-ink-700 transition-colors hover:text-sage-700"
+                  className="block text-charcoal/80 transition-colors hover:text-sage-600"
                 >
                   {heading.text}
                 </a>
@@ -73,15 +72,14 @@ export function TableOfContents({ headings }: TableOfContentsProps) {
         </nav>
       </details>
 
-      {/* Sommaire desktop collant */}
       <aside className="hidden lg:block" aria-label="Sommaire de l'article">
-        <div className="sticky top-24 rounded-2xl border border-border bg-surface p-5">
-          <div className="flex items-center gap-2 font-display text-xs font-bold uppercase tracking-wider text-sage-700">
+        <div className="glass-card sticky top-24 rounded-3xl p-6">
+          <div className="flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.18em] text-sage-600">
             <List className="h-4 w-4" aria-hidden="true" />
-            <span>Sommaire</span>
+            <span>Dans cet article</span>
           </div>
           <nav className="mt-4">
-            <ul className="space-y-2 border-l border-border text-sm">
+            <ul className="space-y-2 border-l border-charcoal/10 text-sm">
               {headings.map((heading) => {
                 const isActive = activeId === heading.id;
                 return (
@@ -93,8 +91,8 @@ export function TableOfContents({ headings }: TableOfContentsProps) {
                         heading.level === 3 ? "pl-6 text-xs" : "pl-3.5"
                       } ${
                         isActive
-                          ? "border-sage-600 font-semibold text-sage-700"
-                          : "border-transparent text-ink-500 hover:border-sage-200 hover:text-ink-900"
+                          ? "border-sage-600 font-medium text-sage-600"
+                          : "border-transparent text-warm-gray hover:border-sage-500/40 hover:text-charcoal"
                       }`}
                     >
                       {heading.text}

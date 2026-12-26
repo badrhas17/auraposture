@@ -329,7 +329,7 @@ export function PostureDiagnosticForm() {
       action="/api/diagnostic-posture"
       method="POST"
       onSubmit={handleSubmit}
-      className="rounded-3xl border border-border bg-surface p-6 shadow-xs sm:p-10"
+      className="glass-card rounded-[2rem] p-6 sm:p-10"
     >
       {/* Indicateur d'avancement accessible */}
       <div className="mb-8">

@@ -147,7 +147,7 @@ export default async function ArticlePage({ params }: ArticlePageProps) {
             </Link>
           ) : null}
 
-          <h1 className="mt-4 font-display text-3xl font-bold leading-tight text-ink-900 sm:text-4xl lg:text-[2.5rem]">
+          <h1 className="mt-4 font-serif text-3xl font-medium leading-tight text-charcoal sm:text-5xl">
             {post.title}
           </h1>
 
@@ -172,15 +172,15 @@ export default async function ArticlePage({ params }: ArticlePageProps) {
           </div>
         </header>
 
-        <figure className="mt-8 overflow-hidden rounded-3xl border border-border bg-sage-50">
+        <figure className="mt-8 overflow-hidden rounded-[2rem] border border-white/80 bg-sand shadow-soft">
           <Image
             src={post.coverImage}
             alt={post.coverAlt}
             width={1200}
-            height={630}
+            height={750}
             priority
             sizes="(max-width: 1200px) 100vw, 1152px"
-            className="h-auto w-full object-cover"
+            className="aspect-[16/9] w-full object-cover"
           />
         </figure>
 

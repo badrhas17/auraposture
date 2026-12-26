@@ -5,7 +5,7 @@ function MdxLink(props: AnchorHTMLAttributes<HTMLAnchorElement>) {
   const { href = "", children, ...rest } = props;
   if (href.startsWith("/")) {
     return (
-      <Link href={href} className="font-medium text-sage-700 hover:text-sage-900">
+      <Link href={href} className="font-medium text-sage-600 hover:text-charcoal">
         {children}
       </Link>
     );
@@ -15,7 +15,7 @@ function MdxLink(props: AnchorHTMLAttributes<HTMLAnchorElement>) {
       href={href}
       target={href.startsWith("http") ? "_blank" : undefined}
       rel={href.startsWith("http") ? "noopener noreferrer" : undefined}
-      className="font-medium text-sage-700 hover:text-sage-900"
+      className="font-medium text-sage-600 hover:text-charcoal"
       {...rest}
     >
       {children}
@@ -24,12 +24,7 @@ function MdxLink(props: AnchorHTMLAttributes<HTMLAnchorElement>) {
 }
 
 function MdxBlockquote(props: BlockquoteHTMLAttributes<HTMLQuoteElement>) {
-  return (
-    <blockquote
-      className="rounded-r-2xl border-l-4 border-sage-500 bg-sage-50/80 px-5 py-4 text-ink-700 not-italic"
-      {...props}
-    />
-  );
+  return <blockquote {...props} />;
 }
 
 export const mdxComponents = {

@@ -16,8 +16,8 @@ export default function OpenGraphImage() {
           justifyContent: "space-between",
           backgroundColor: "#faf9f6",
           padding: "72px",
-          fontFamily: "system-ui, sans-serif",
-          borderBottom: "18px solid #4a664d",
+          fontFamily: "Georgia, serif",
+          borderBottom: "18px solid #5f6f5c",
         }}
       >
         <div

@@ -14,23 +14,23 @@ export function CategoryFilter({
 }: CategoryFilterProps) {
   return (
     <nav aria-label="Filtrer les articles par catégorie" className="mb-10">
-      <ul className="flex flex-wrap gap-2">
+      <ul className="flex flex-wrap gap-2.5">
         <li>
           <Link
             href="/blog"
             aria-current={!activeCategory ? "page" : undefined}
-            className={`inline-flex items-center gap-2 rounded-full border px-4 py-2 text-sm font-medium transition-colors ${
+            className={`inline-flex items-center gap-2 rounded-full border px-4 py-2 text-sm font-medium transition-all ${
               !activeCategory
-                ? "border-sage-600 bg-sage-600 text-white"
-                : "border-border bg-surface text-ink-700 hover:border-sage-200 hover:bg-sage-50"
+                ? "border-sage-600 bg-sage-600 text-alabaster shadow-xs"
+                : "border-charcoal/12 bg-white/75 text-charcoal/85 backdrop-blur-sm hover:border-sage-500/40 hover:bg-sand/70"
             }`}
           >
             <span>Tous les articles</span>
             <span
               className={`rounded-full px-1.5 py-0.5 text-xs ${
                 !activeCategory
-                  ? "bg-white/20 text-white"
-                  : "bg-surface-soft text-ink-500"
+                  ? "bg-white/20 text-alabaster"
+                  : "bg-sand text-warm-gray"
               }`}
             >
               {totalCount}
@@ -47,18 +47,18 @@ export function CategoryFilter({
               <Link
                 href={`/blog?categorie=${category.slug}`}
                 aria-current={isActive ? "page" : undefined}
-                className={`inline-flex items-center gap-2 rounded-full border px-4 py-2 text-sm font-medium transition-colors ${
+                className={`inline-flex items-center gap-2 rounded-full border px-4 py-2 text-sm font-medium transition-all ${
                   isActive
-                    ? "border-sage-600 bg-sage-600 text-white"
-                    : "border-border bg-surface text-ink-700 hover:border-sage-200 hover:bg-sage-50"
+                    ? "border-sage-600 bg-sage-600 text-alabaster shadow-xs"
+                    : "border-charcoal/12 bg-white/75 text-charcoal/85 backdrop-blur-sm hover:border-sage-500/40 hover:bg-sand/70"
                 }`}
               >
                 <span>{category.label}</span>
                 <span
                   className={`rounded-full px-1.5 py-0.5 text-xs ${
                     isActive
-                      ? "bg-white/20 text-white"
-                      : "bg-surface-soft text-ink-500"
+                      ? "bg-white/20 text-alabaster"
+                      : "bg-sand text-warm-gray"
                   }`}
                 >
                   {count}

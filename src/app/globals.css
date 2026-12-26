@@ -2,32 +2,47 @@
 @plugin "@tailwindcss/typography";
 
 @theme inline {
-  --font-sans: var(--font-inter), ui-sans-serif, system-ui, -apple-system, sans-serif;
-  --font-display: var(--font-jakarta), ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-serif: var(--font-cormorant), Georgia, "Times New Roman", serif;
+  --font-sans: var(--font-jakarta), ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-display: var(--font-cormorant), Georgia, serif;
+
+  /* Palette éditoriale chaude : Albâtre, Sable, Vert Sauge, Charbon */
+  --color-alabaster: #faf9f6;
+  --color-sand: #f2ece4;
+  --color-sand-deep: #e7ddd0;
 
   --color-canvas: #faf9f6;
   --color-surface: #ffffff;
-  --color-surface-soft: #f3f5f1;
-  --color-border: #e2e7e1;
+  --color-surface-soft: #f2ece4;
+  --color-border: #e5ded3;
 
-  --color-sage-50: #f2f6f2;
-  --color-sage-100: #e3ece4;
-  --color-sage-200: #c7d9c9;
-  --color-sage-500: #5c7a5f;
-  --color-sage-600: #4a664d;
-  --color-sage-700: #3b533e;
-  --color-sage-900: #243326;
+  --color-sage-50: #f3f6f2;
+  --color-sage-100: #dce3da;
+  --color-sage-200: #c3d0c0;
+  --color-sage-500: #8a9a86;
+  --color-sage-600: #5f6f5c;
+  --color-sage-700: #4c5b4a;
+  --color-sage-800: #3d493b;
+  --color-sage-900: #2c2e2b;
 
-  --color-ink-900: #1f2421;
-  --color-ink-700: #37413b;
-  --color-ink-500: #5c6760;
+  --color-charcoal: #2c2e2b;
+  --color-warm-gray: #6b6e68;
+
+  --color-ink-900: #2c2e2b;
+  --color-ink-700: #464944;
+  --color-ink-500: #6b6e68;
+
+  --shadow-soft: 0 12px 38px -14px rgba(44, 46, 43, 0.09);
+  --shadow-glass: 0 10px 32px -10px rgba(95, 111, 92, 0.14);
 }
 
 @layer base {
   html {
-    background-color: var(--color-canvas);
-    color: var(--color-ink-900);
+    background-color: var(--color-alabaster);
+    color: var(--color-charcoal);
     scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
   }
 
   @media (prefers-reduced-motion: reduce) {
@@ -37,54 +52,161 @@
   }
 
   body {
-    background-color: var(--color-canvas);
-    color: var(--color-ink-900);
+    background-color: var(--color-alabaster);
+    color: var(--color-charcoal);
     font-family: var(--font-sans);
+    font-feature-settings: "kern" 1, "liga" 1;
     text-rendering: optimizeLegibility;
-    -webkit-font-smoothing: antialiased;
   }
 
   h1,
   h2,
   h3,
   h4 {
-    font-family: var(--font-display);
-    letter-spacing: -0.02em;
+    font-family: var(--font-serif);
+    color: var(--color-charcoal);
+    letter-spacing: -0.015em;
   }
 
   :focus-visible {
     outline: 2px solid var(--color-sage-600);
-    outline-offset: 2px;
+    outline-offset: 3px;
   }
 }
 
-/* Editorial prose overrides for MDX articles */
-.prose-auraposture {
-  --tw-prose-body: var(--color-ink-700);
-  --tw-prose-headings: var(--color-ink-900);
-  --tw-prose-links: var(--color-sage-700);
-  --tw-prose-bold: var(--color-ink-900);
-  --tw-prose-counters: var(--color-sage-600);
-  --tw-prose-bullets: var(--color-sage-500);
-  --tw-prose-hr: var(--color-border);
-  --tw-prose-quotes: var(--color-ink-900);
-  --tw-prose-quote-borders: var(--color-sage-500);
-  --tw-prose-th-borders: var(--color-border);
-  --tw-prose-td-borders: var(--color-border);
+@layer components {
+  .glass-card {
+    background-color: rgba(255, 255, 255, 0.76);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border: 1px solid rgba(44, 46, 43, 0.08);
+    box-shadow: 0 10px 32px -14px rgba(44, 46, 43, 0.08);
+  }
+
+  .glass-pill {
+    background-color: rgba(255, 255, 255, 0.82);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border: 1px solid rgba(138, 154, 134, 0.3);
+  }
+
+  .btn-primary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    border-radius: 9999px;
+    background-color: var(--color-sage-600);
+    padding: 0.75rem 1.5rem;
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: var(--color-alabaster);
+    transition: all 200ms ease;
+  }
+
+  .btn-primary:hover {
+    background-color: var(--color-charcoal);
+  }
+
+  .btn-secondary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    border-radius: 9999px;
+    border: 1px solid rgba(44, 46, 43, 0.14);
+    background-color: rgba(255, 255, 255, 0.78);
+    backdrop-filter: blur(10px);
+    padding: 0.75rem 1.5rem;
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: var(--color-charcoal);
+    transition: all 200ms ease;
+  }
+
+  .btn-secondary:hover {
+    border-color: rgba(95, 111, 92, 0.4);
+    background-color: rgba(242, 236, 228, 0.8);
+  }
 }
 
-.prose-auraposture h2,
+/* Prose éditoriale raffinée pour les articles MDX */
+.prose-auraposture {
+  --tw-prose-body: #3c3f3b;
+  --tw-prose-headings: #2c2e2b;
+  --tw-prose-lead: #6b6e68;
+  --tw-prose-links: #5f6f5c;
+  --tw-prose-bold: #2c2e2b;
+  --tw-prose-counters: #8a9a86;
+  --tw-prose-bullets: #8a9a86;
+  --tw-prose-hr: #e7ddd0;
+  --tw-prose-quotes: #2c2e2b;
+  --tw-prose-quote-borders: #8a9a86;
+  --tw-prose-th-borders: #e7ddd0;
+  --tw-prose-td-borders: #f2ece4;
+}
+
+.prose-auraposture h2 {
+  margin-top: 2.75rem;
+  margin-bottom: 1rem;
+  scroll-margin-top: 6.5rem;
+  font-family: var(--font-serif);
+  font-size: 1.875rem;
+  font-weight: 500;
+  letter-spacing: -0.015em;
+}
+
 .prose-auraposture h3 {
-  scroll-margin-top: 6rem;
+  margin-top: 2rem;
+  margin-bottom: 0.75rem;
+  scroll-margin-top: 6.5rem;
+  font-family: var(--font-serif);
+  font-size: 1.5rem;
+  font-weight: 500;
+}
+
+.prose-auraposture p {
+  line-height: 1.8;
+  font-size: 1.04rem;
+}
+
+.prose-auraposture blockquote {
+  margin-block: 2rem;
+  border-radius: 0 1.25rem 1.25rem 0;
+  border-left: 2px solid var(--color-sage-500);
+  background-color: rgba(242, 236, 228, 0.65);
+  padding: 1.25rem 1.5rem;
+  font-family: var(--font-serif);
+  font-size: 1.25rem;
+  font-style: italic;
+  line-height: 1.6;
+  color: var(--color-charcoal);
+}
+
+.prose-auraposture blockquote p::before,
+.prose-auraposture blockquote p::after {
+  content: none;
 }
 
 .prose-auraposture a {
+  text-decoration-color: rgba(138, 154, 134, 0.55);
   text-decoration-thickness: 1px;
-  text-underline-offset: 3px;
+  text-underline-offset: 4px;
 }
 
 .prose-auraposture table {
   display: block;
   overflow-x: auto;
   border-collapse: collapse;
+  border-radius: 1rem;
+  background-color: rgba(255, 255, 255, 0.75);
+}
+
+.prose-auraposture thead {
+  background-color: rgba(242, 236, 228, 0.85);
+}
+
+.prose-auraposture th,
+.prose-auraposture td {
+  padding: 0.75rem 1rem;
 }

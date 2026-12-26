@@ -21,13 +21,14 @@ export default function AProposPage() {
       />
 
       <header className="max-w-3xl">
-        <p className="text-xs font-semibold uppercase tracking-wider text-sage-600">
+        <p className="text-xs font-semibold uppercase tracking-[0.18em] text-sage-600">
           Notre démarche
         </p>
-        <h1 className="mt-2 font-display text-3xl font-bold text-ink-900 sm:text-4xl">
-          Rendre l&apos;ergonomie claire, concrète et accessible au quotidien
+        <h1 className="mt-2 font-serif text-4xl font-medium leading-tight text-charcoal sm:text-5xl">
+          Rendre l&apos;ergonomie claire,{" "}
+          <span className="italic text-sage-600">concrète</span> et apaisante au quotidien
         </h1>
-        <p className="mt-4 text-base leading-relaxed text-ink-700 sm:text-lg">
+        <p className="mt-4 text-base leading-relaxed text-warm-gray sm:text-lg">
           AuraPosture est un média indépendant dédié à la santé posturale, à
           l&apos;aménagement du poste de travail et à la prévention des tensions
           du dos et des cervicales.
@@ -35,34 +36,34 @@ export default function AProposPage() {
       </header>
 
       <div className="mt-12 grid gap-6 sm:grid-cols-3">
-        <div className="rounded-2xl border border-border bg-surface p-6">
-          <BookOpen className="h-6 w-6 text-sage-600" aria-hidden="true" />
-          <h2 className="mt-4 font-display text-base font-bold text-ink-900">
-            Clarté & rigueur
+        <div className="glass-card rounded-3xl p-6">
+          <BookOpen className="h-6 w-6 text-sage-600" strokeWidth={1.6} aria-hidden="true" />
+          <h2 className="mt-4 font-serif text-xl font-medium text-charcoal">
+            Clarté &amp; rigueur
           </h2>
-          <p className="mt-2 text-sm leading-relaxed text-ink-500">
+          <p className="mt-2 text-sm leading-relaxed text-warm-gray">
             Nos guides s&apos;appuient sur les recommandations ergonomiques
             reconnues et traduisent la biomécanique en gestes simples.
           </p>
         </div>
 
-        <div className="rounded-2xl border border-border bg-surface p-6">
-          <HeartHandshake className="h-6 w-6 text-sage-600" aria-hidden="true" />
-          <h2 className="mt-4 font-display text-base font-bold text-ink-900">
+        <div className="glass-card rounded-3xl p-6">
+          <HeartHandshake className="h-6 w-6 text-sage-600" strokeWidth={1.6} aria-hidden="true" />
+          <h2 className="mt-4 font-serif text-xl font-medium text-charcoal">
             Indépendance éditoriale
           </h2>
-          <p className="mt-2 text-sm leading-relaxed text-ink-500">
+          <p className="mt-2 text-sm leading-relaxed text-warm-gray">
             Avant de recommander un équipement, nous expliquons toujours comment
             mieux régler ce que vous possédez déjà.
           </p>
         </div>
 
-        <div className="rounded-2xl border border-border bg-surface p-6">
-          <ShieldCheck className="h-6 w-6 text-sage-600" aria-hidden="true" />
-          <h2 className="mt-4 font-display text-base font-bold text-ink-900">
+        <div className="glass-card rounded-3xl p-6">
+          <ShieldCheck className="h-6 w-6 text-sage-600" strokeWidth={1.6} aria-hidden="true" />
+          <h2 className="mt-4 font-serif text-xl font-medium text-charcoal">
             Prudence médicale
           </h2>
-          <p className="mt-2 text-sm leading-relaxed text-ink-500">
+          <p className="mt-2 text-sm leading-relaxed text-warm-gray">
             La prévention ne remplace jamais un diagnostic clinique. Nous
             rappelons systématiquement quand consulter un professionnel.
           </p>

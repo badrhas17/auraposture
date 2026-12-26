@@ -52,15 +52,25 @@ export default async function BlogPage({ searchParams }: BlogPageProps) {
       />
 
       <header className="mb-10 max-w-3xl">
-        <p className="text-xs font-semibold uppercase tracking-wider text-sage-600">
-          Bibliothèque AuraPosture
+        <p className="text-xs font-semibold uppercase tracking-[0.18em] text-sage-600">
+          Journal AuraPosture
         </p>
-        <h1 className="mt-2 font-display text-3xl font-bold text-ink-900 sm:text-4xl">
-          {validCategory
-            ? `Guides « ${validCategory.label} »`
-            : "Tous nos guides ergonomie & posture"}
+        <h1 className="mt-2 font-serif text-4xl font-medium text-charcoal sm:text-5xl">
+          {validCategory ? (
+            <>
+              Guides{" "}
+              <span className="italic text-sage-600">
+                « {validCategory.label} »
+              </span>
+            </>
+          ) : (
+            <>
+              Tous nos guides{" "}
+              <span className="italic text-sage-600">ergonomie &amp; posture</span>
+            </>
+          )}
         </h1>
-        <p className="mt-3 text-base leading-relaxed text-ink-700">
+        <p className="mt-4 text-base leading-relaxed text-warm-gray">
           {validCategory
             ? validCategory.description
             : "Des dossiers pratiques et structurés pour aménager votre espace, soulager les tensions du quotidien et bâtir des habitudes posturales durables."}
