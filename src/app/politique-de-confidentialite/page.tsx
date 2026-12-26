@@ -116,10 +116,11 @@ export default function PolitiqueConfidentialitePage() {
         <h2>3. Conservation et sécurité des données</h2>
         <p>
           Les données de la newsletter sont conservées tant que votre abonnement
-          est actif, puis supprimées sous 30 jours après désinscription. Les
-          services d&apos;hébergement et de base de données reposent sur
-          l&apos;infrastructure chiffrée Google Cloud / Firebase, avec accès
-          strictement restreint côté serveur.
+          est actif, puis supprimées sous 30 jours après désinscription. Le site
+          est servi en HTTPS via l&apos;infrastructure sécurisée{" "}
+          <strong>Vercel</strong> et, lorsque la persistance est activée, les
+          données sont stockées dans <strong>Google Cloud Firestore</strong> avec
+          accès strictement restreint côté serveur.
         </p>
 
         <h2>4. Vos droits (RGPD)</h2>

@@ -1,9 +1,6 @@
 import type { NextConfig } from "next";
 
-const isStandalone = process.env.NEXT_STANDALONE === "true";
-
 const nextConfig: NextConfig = {
-  ...(isStandalone ? { output: "standalone" } : {}),
   poweredByHeader: false,
   compress: true,
   images: {

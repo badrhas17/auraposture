@@ -1,3 +1,19 @@
+function resolveSiteUrl(): string {
+  const explicit = process.env.NEXT_PUBLIC_SITE_URL?.trim();
+  if (explicit) {
+    return explicit.replace(/\/+$/, "");
+  }
+  const vercelProd = process.env.VERCEL_PROJECT_PRODUCTION_URL?.trim();
+  if (vercelProd) {
+    return `https://${vercelProd.replace(/^https?:\/\//, "").replace(/\/+$/, "")}`;
+  }
+  const vercelPreview = process.env.VERCEL_URL?.trim();
+  if (vercelPreview) {
+    return `https://${vercelPreview.replace(/^https?:\/\//, "").replace(/\/+$/, "")}`;
+  }
+  return "http://localhost:3000";
+}
+
 export const SITE_CONFIG = {
   name: "AuraPosture",
   tagline: "Ergonomie, posture au quotidien et bien-être dorsal",
@@ -6,10 +22,7 @@ export const SITE_CONFIG = {
   locale: "fr_FR",
   lang: "fr",
   email: "contact@auraposture.fr",
-  url: (process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000").replace(
-    /\/+$/,
-    ""
-  ),
+  url: resolveSiteUrl(),
 } as const;
 
 export const GOOGLE_INTEGRATIONS = {

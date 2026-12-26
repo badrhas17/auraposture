@@ -52,9 +52,7 @@ export async function POST(request: Request) {
       ok: true,
       storageMode: result.storageMode,
       message:
-        result.storageMode === "firestore"
-          ? "Inscription confirmée ! Rendez-vous dimanche pour votre premier guide ergonomie."
-          : "Inscription validée en mode local (connectez Cloud Firestore pour la persistance en production).",
+        "Inscription confirmée ! Rendez-vous dimanche pour votre prochain guide ergonomie.",
     });
   } catch (error) {
     console.error("[API newsletter] Erreur Firestore :", error);

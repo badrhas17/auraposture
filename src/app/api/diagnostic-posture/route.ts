@@ -5,6 +5,8 @@ import {
 } from "@/lib/gemini";
 import { savePostureDiagnosticLog } from "@/lib/firestore";
 
+export const maxDuration = 30;
+
 const RATE_LIMIT_WINDOW_MS = 60_000;
 const RATE_LIMIT_MAX_REQUESTS = 8;
 const rateLimitMap = new Map<string, { count: number; resetAt: number }>();

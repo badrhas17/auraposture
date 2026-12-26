@@ -16,7 +16,8 @@
 *firebase-adminsdk*.json
 .firebaserc
 
-# Firebase & Google Cloud local caches
+# Vercel & Firebase local caches
+.vercel/
 .firebase/
 firebase-debug.log
 firebase-debug.*.log

@@ -5,7 +5,7 @@ import { Breadcrumbs } from "@/components/layout/Breadcrumbs";
 export const metadata: Metadata = {
   title: "Mentions légales",
   description:
-    "Mentions légales du site AuraPosture : éditeur, hébergement Google Cloud / Firebase, propriété intellectuelle et clause de non-substitution médicale.",
+    "Mentions légales du site AuraPosture : éditeur, hébergement Vercel, propriété intellectuelle et clause de non-substitution médicale.",
   alternates: {
     canonical: "/mentions-legales",
   },
@@ -52,9 +52,16 @@ export default function MentionsLegalesPage() {
 
         <h2>2. Hébergement</h2>
         <p>
-          Le site est hébergé sur l&apos;infrastructure{" "}
-          <strong>Google Cloud Platform / Firebase App Hosting</strong> (Google
-          Ireland Limited, Gordon House, Barrow Street, Dublin 4, Irlande).
+          Le site est hébergé par <strong>Vercel Inc.</strong>, 440 N Barranca
+          Ave #4133, Covina, CA 91723, États-Unis (
+          <a
+            href="https://vercel.com"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            vercel.com
+          </a>
+          ).
         </p>
 
         <h2>3. Avertissement santé et responsabilité</h2>
