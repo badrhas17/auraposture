@@ -1,4 +1,4 @@
-const DEFAULT_SITE_URL = "https://auraposture.com";
+const DEFAULT_SITE_URL = "https://aurapostura.com";
 
 function resolveSiteUrl(): string {
   const explicit = process.env.NEXT_PUBLIC_SITE_URL?.trim();
@@ -15,7 +15,7 @@ export const SITE_CONFIG = {
     "Guides pratiques basés sur les principes ergonomiques pour préserver votre dos, aménager votre poste de travail et améliorer votre posture au bureau, dans le sport et pendant le sommeil.",
   locale: "fr_FR",
   lang: "fr",
-  email: "contact@auraposture.com",
+  email: "contact@aurapostura.com",
   url: resolveSiteUrl(),
 } as const;
 

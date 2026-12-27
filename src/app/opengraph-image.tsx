@@ -85,7 +85,7 @@ export default function OpenGraphImage() {
             color: "#4a664d",
           }}
         >
-          auraposture.com
+          aurapostura.com
         </div>
       </div>
     ),
