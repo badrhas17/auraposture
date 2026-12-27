@@ -33,26 +33,32 @@ export function Breadcrumbs({ items }: BreadcrumbsProps) {
   return (
     <>
       <JsonLd data={jsonLd} />
-      <nav aria-label="Fil d'Ariane" className="mb-6">
-        <ol className="flex flex-wrap items-center gap-1.5 text-xs font-medium text-ink-500">
+      <nav aria-label="Breadcrumb" className="mb-6">
+        <ol className="flex flex-wrap items-center gap-1.5 text-xs font-medium text-warm-gray">
           {items.map((item, index) => {
             const isLast = index === items.length - 1;
             return (
-              <li key={`${item.label}-${index}`} className="inline-flex items-center gap-1.5">
+              <li
+                key={`${item.label}-${index}`}
+                className="inline-flex items-center gap-1.5"
+              >
                 {index > 0 ? (
-                  <ChevronRight className="h-3.5 w-3.5 text-ink-500/70" aria-hidden="true" />
+                  <ChevronRight
+                    className="h-3.5 w-3.5 text-warm-gray/70"
+                    aria-hidden="true"
+                  />
                 ) : null}
                 {item.href && !isLast ? (
                   <Link
                     href={item.href}
-                    className="transition-colors hover:text-sage-700"
+                    className="transition-colors hover:text-sage-600"
                   >
                     {item.label}
                   </Link>
                 ) : (
                   <span
                     aria-current={isLast ? "page" : undefined}
-                    className="text-ink-900"
+                    className="text-charcoal"
                   >
                     {item.label}
                   </span>

@@ -10,19 +10,19 @@ export function RelatedPosts({ posts }: RelatedPostsProps) {
 
   return (
     <section
-      aria-labelledby="articles-similaires-titre"
-      className="mt-16 border-t border-border pt-12"
+      aria-labelledby="related-articles-heading"
+      className="mt-16 border-t border-charcoal/8 pt-12"
     >
       <div className="mb-8 flex items-end justify-between gap-4">
         <div>
-          <p className="text-xs font-semibold uppercase tracking-wider text-sage-600">
-            Pour aller plus loin
+          <p className="text-xs font-semibold uppercase tracking-[0.18em] text-sage-600">
+            Keep reading
           </p>
           <h2
-            id="articles-similaires-titre"
-            className="mt-1 font-display text-2xl font-bold text-ink-900"
+            id="related-articles-heading"
+            className="mt-1 font-serif text-3xl font-medium text-charcoal"
           >
-            Articles similaires
+            Related articles
           </h2>
         </div>
       </div>

@@ -81,7 +81,7 @@ const websiteJsonLd = {
   name: SITE_CONFIG.name,
   url: SITE_CONFIG.url,
   description: SITE_CONFIG.description,
-  inLanguage: "fr-FR",
+  inLanguage: "en-US",
   publisher: {
     "@type": "Organization",
     name: SITE_CONFIG.name,
@@ -101,17 +101,17 @@ export default function RootLayout({
     >
       <body className="min-h-dvh flex flex-col bg-alabaster text-charcoal antialiased selection:bg-sage-100 selection:text-charcoal">
         <a
-          href="#contenu-principal"
+          href="#main-content"
           className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50 focus:rounded-full focus:bg-sage-600 focus:px-4 focus:py-2 focus:text-sm focus:font-medium focus:text-alabaster"
         >
-          Aller au contenu principal
+          Skip to main content
         </a>
 
         <JsonLd data={websiteJsonLd} />
 
         <Header />
 
-        <main id="contenu-principal" className="flex-1">
+        <main id="main-content" className="flex-1">
           {children}
         </main>
 

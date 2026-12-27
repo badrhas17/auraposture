@@ -5,7 +5,7 @@ import { notFound } from "next/navigation";
 import { Calendar, Clock, User } from "lucide-react";
 import { getCategoryBySlug, SITE_CONFIG } from "@/lib/config";
 import {
-  formatDateFr,
+  formatDateEn,
   getAllPosts,
   getPostBySlug,
   getRelatedPosts,
@@ -38,7 +38,7 @@ export async function generateMetadata({
 
   if (!post) {
     return {
-      title: "Article introuvable",
+      title: "Article not found",
     };
   }
 
@@ -100,7 +100,7 @@ export default async function ArticlePage({ params }: ArticlePageProps) {
     image: `${SITE_CONFIG.url}${post.coverImage}`,
     datePublished: post.date,
     dateModified: post.updatedAt || post.date,
-    inLanguage: "fr-FR",
+    inLanguage: "en-US",
     mainEntityOfPage: {
       "@type": "WebPage",
       "@id": canonicalUrl,
@@ -127,10 +127,10 @@ export default async function ArticlePage({ params }: ArticlePageProps) {
 
       <Breadcrumbs
         items={[
-          { label: "Accueil", href: "/" },
+          { label: "Home", href: "/" },
           { label: "Blog", href: "/blog" },
           ...(category
-            ? [{ label: category.label, href: `/blog?categorie=${category.slug}` }]
+            ? [{ label: category.label, href: `/blog?category=${category.slug}` }]
             : []),
           { label: post.title },
         ]}
@@ -140,7 +140,7 @@ export default async function ArticlePage({ params }: ArticlePageProps) {
         <header className="max-w-3xl">
           {category ? (
             <Link
-              href={`/blog?categorie=${category.slug}`}
+              href={`/blog?category=${category.slug}`}
               className="inline-flex rounded-full bg-sage-100 px-3 py-1 text-xs font-semibold text-sage-700 hover:bg-sage-200"
             >
               {category.label}
@@ -151,19 +151,19 @@ export default async function ArticlePage({ params }: ArticlePageProps) {
             {post.title}
           </h1>
 
-          <p className="mt-4 text-base leading-relaxed text-ink-700 sm:text-lg">
+          <p className="mt-4 text-base leading-relaxed text-warm-gray sm:text-lg">
             {post.description}
           </p>
 
-          <div className="mt-6 flex flex-wrap items-center gap-x-5 gap-y-2 border-y border-border py-3.5 text-xs text-ink-500">
-            <span className="inline-flex items-center gap-1.5 font-medium text-ink-900">
+          <div className="mt-6 flex flex-wrap items-center gap-x-5 gap-y-2 border-y border-charcoal/8 py-3.5 text-xs text-warm-gray">
+            <span className="inline-flex items-center gap-1.5 font-medium text-charcoal">
               <User className="h-3.5 w-3.5 text-sage-600" aria-hidden="true" />
               {post.author}
             </span>
             <span className="inline-flex items-center gap-1.5">
               <Calendar className="h-3.5 w-3.5 text-sage-600" aria-hidden="true" />
-              Publié le{" "}
-              <time dateTime={post.date}>{formatDateFr(post.date)}</time>
+              Published{" "}
+              <time dateTime={post.date}>{formatDateEn(post.date)}</time>
             </span>
             <span className="inline-flex items-center gap-1.5">
               <Clock className="h-3.5 w-3.5 text-sage-600" aria-hidden="true" />
@@ -197,14 +197,14 @@ export default async function ArticlePage({ params }: ArticlePageProps) {
             <AdSlot slot="article-bottom" format="auto" />
 
             {post.tags.length > 0 ? (
-              <div className="mt-10 flex flex-wrap items-center gap-2 border-t border-border pt-6">
-                <span className="text-xs font-semibold uppercase tracking-wider text-ink-500">
-                  Mots-clés :
+              <div className="mt-10 flex flex-wrap items-center gap-2 border-t border-charcoal/8 pt-6">
+                <span className="text-xs font-semibold uppercase tracking-wider text-warm-gray">
+                  Topics:
                 </span>
                 {post.tags.map((tag) => (
                   <span
                     key={tag}
-                    className="rounded-full border border-border bg-surface px-3 py-1 text-xs text-ink-700"
+                    className="rounded-full border border-charcoal/10 bg-white/80 px-3 py-1 text-xs text-charcoal/80"
                   >
                     #{tag}
                   </span>
@@ -212,13 +212,14 @@ export default async function ArticlePage({ params }: ArticlePageProps) {
               </div>
             ) : null}
 
-            <div className="mt-8 rounded-2xl border border-border bg-surface-soft/80 p-5 text-xs leading-relaxed text-ink-500">
-              <strong className="font-semibold text-ink-900">
-                Note d&apos;information :
+            <div className="mt-8 rounded-2xl border border-charcoal/8 bg-sand/55 p-5 text-xs leading-relaxed text-warm-gray">
+              <strong className="font-semibold text-charcoal">
+                Editorial note:
               </strong>{" "}
-              cet article est rédigé à des fins de prévention ergonomique. Il ne
-              remplace pas une consultation médicale ou un bilan auprès d&apos;un
-              kinésithérapeute en cas de douleur persistante ou aiguë.
+              this guide is written for ergonomic education and daily
+              prevention. It does not replace a clinical evaluation by a
+              physician or physical therapist if you have acute or persistent
+              pain.
             </div>
           </div>
 

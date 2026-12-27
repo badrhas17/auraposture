@@ -39,7 +39,7 @@ export async function POST(request: Request) {
     return NextResponse.json(
       {
         error:
-          "Trop de demandes rapprochées. Patientez une minute avant de relancer un diagnostic.",
+          "Too many requests in a short period. Please wait a minute before starting another posture check.",
       },
       { status: 429 }
     );
@@ -50,7 +50,7 @@ export async function POST(request: Request) {
     body = await request.json();
   } catch {
     return NextResponse.json(
-      { error: "Corps de requête JSON invalide." },
+      { error: "Invalid JSON request body." },
       { status: 400 }
     );
   }
@@ -59,7 +59,7 @@ export async function POST(request: Request) {
   if (!parsed.success) {
     return NextResponse.json(
       {
-        error: "Veuillez répondre correctement aux 5 questions du bilan.",
+        error: "Please answer all 5 posture check questions.",
         details: parsed.error.flatten().fieldErrors,
       },
       { status: 400 }
@@ -69,7 +69,7 @@ export async function POST(request: Request) {
   try {
     const result = await generatePostureRoutine(parsed.data);
 
-    // Enregistrement anonymisé optionnel dans Cloud Firestore (non bloquant)
+    // Optional anonymized logging in Cloud Firestore (non-blocking)
     void savePostureDiagnosticLog({
       ...parsed.data,
       usedGemini: result.source === "gemini",
@@ -84,17 +84,17 @@ export async function POST(request: Request) {
       return NextResponse.json(
         {
           error:
-            "Le service de diagnostic Gemini n'est pas encore configuré sur cet environnement (variable serveur GEMINI_API_KEY manquante).",
+            "The Gemini posture service is not yet configured in this environment (missing server-side GEMINI_API_KEY).",
         },
         { status: 503 }
       );
     }
 
-    console.error("[API diagnostic-posture] Erreur :", error);
+    console.error("[API posture-check] Error:", error);
     return NextResponse.json(
       {
         error:
-          "Impossible de générer votre routine personnalisée pour le moment. Réessayez dans quelques instants.",
+          "Unable to generate your personalized routine right now. Please try again in a moment.",
       },
       { status: 502 }
     );

@@ -25,17 +25,17 @@ export function Header() {
         <Link
           href="/"
           className="group inline-flex flex-col leading-none focus-visible:rounded-md"
-          aria-label={`${SITE_CONFIG.name} — Retour à l'accueil`}
+          aria-label={`${SITE_CONFIG.name} — Back to home`}
         >
           <span className="font-serif text-2xl font-medium tracking-tight text-charcoal transition-colors group-hover:text-sage-600 sm:text-[1.75rem]">
             Aura<span className="italic text-sage-600">Posture</span>
           </span>
           <span className="mt-0.5 text-[10px] uppercase tracking-[0.22em] text-warm-gray">
-            Ergonomie &amp; Bien-être
+            Ergonomics &amp; Well-Being
           </span>
         </Link>
 
-        <nav aria-label="Navigation principale" className="hidden items-center gap-7 md:flex">
+        <nav aria-label="Main navigation" className="hidden items-center gap-7 md:flex">
           {NAV_LINKS.map((link) => {
             const isActive =
               link.href === "/"
@@ -67,11 +67,11 @@ export function Header() {
 
         <div className="hidden md:flex">
           <Link
-            href="/diagnostic-posture"
+            href="/posture-check"
             className="inline-flex items-center gap-2 rounded-full border border-sage-500/40 bg-white/75 px-4 py-2 text-xs font-medium uppercase tracking-[0.14em] text-sage-600 transition-all hover:border-sage-600 hover:bg-sage-600 hover:text-alabaster"
           >
             <Sparkles className="h-3.5 w-3.5" strokeWidth={1.7} aria-hidden="true" />
-            <span>Bilan gratuit</span>
+            <span>Free Check</span>
           </Link>
         </div>
 
@@ -79,8 +79,8 @@ export function Header() {
           type="button"
           className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-charcoal/10 bg-white/75 text-charcoal transition-colors hover:bg-sand md:hidden"
           aria-expanded={mobileMenuOpen}
-          aria-controls="menu-mobile"
-          aria-label={mobileMenuOpen ? "Fermer le menu" : "Ouvrir le menu"}
+          aria-controls="mobile-menu"
+          aria-label={mobileMenuOpen ? "Close menu" : "Open menu"}
           onClick={() => setMobileMenuOpen((prev) => !prev)}
         >
           {mobileMenuOpen ? (
@@ -93,8 +93,8 @@ export function Header() {
 
       {mobileMenuOpen ? (
         <nav
-          id="menu-mobile"
-          aria-label="Navigation mobile"
+          id="mobile-menu"
+          aria-label="Mobile navigation"
           className="border-t border-charcoal/8 bg-alabaster/95 px-4 pb-6 pt-3 backdrop-blur-lg md:hidden"
         >
           <ul className="flex flex-col gap-1">
@@ -124,12 +124,12 @@ export function Header() {
           </ul>
           <div className="mt-4 border-t border-charcoal/8 pt-4">
             <Link
-              href="/diagnostic-posture"
+              href="/posture-check"
               onClick={() => setMobileMenuOpen(false)}
               className="btn-primary w-full text-center"
             >
               <Sparkles className="h-4 w-4" aria-hidden="true" />
-              <span>Faire mon diagnostic posture</span>
+              <span>Take the Free Posture Check</span>
             </Link>
           </div>
         </nav>

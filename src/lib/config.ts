@@ -10,11 +10,11 @@ function resolveSiteUrl(): string {
 
 export const SITE_CONFIG = {
   name: "AuraPosture",
-  tagline: "Ergonomie, posture au quotidien et bien-être dorsal",
+  tagline: "Everyday Ergonomics, Posture & Back Well-Being",
   description:
-    "Guides pratiques basés sur les principes ergonomiques pour préserver votre dos, aménager votre poste de travail et améliorer votre posture au bureau, dans le sport et pendant le sommeil.",
-  locale: "fr_FR",
-  lang: "fr",
+    "Biomechanics-informed guides to relieve neck and back tension, set up an ergonomic workstation, and build sustainable posture habits across desk work, sleep, and movement.",
+  locale: "en_US",
+  lang: "en",
   email: "contact@aurapostura.com",
   url: resolveSiteUrl(),
 } as const;
@@ -27,35 +27,35 @@ export const GOOGLE_INTEGRATIONS = {
 } as const;
 
 export interface CategoryMeta {
-  slug: "bureau" | "sommeil" | "sport" | "equipement";
-  label: "Bureau" | "Sommeil" | "Sport" | "Équipement";
+  slug: "desk" | "sleep" | "fitness" | "gear";
+  label: "Desk" | "Sleep" | "Fitness" | "Gear";
   description: string;
 }
 
 export const CATEGORIES: readonly CategoryMeta[] = [
   {
-    slug: "bureau",
-    label: "Bureau",
+    slug: "desk",
+    label: "Desk",
     description:
-      "Réglages de poste, télétravail, hauteur d'écran et micro-pauses actives.",
+      "Workstation setup, remote work ergonomics, monitor height, and active micro-breaks.",
   },
   {
-    slug: "sommeil",
-    label: "Sommeil",
+    slug: "sleep",
+    label: "Sleep",
     description:
-      "Positions de sommeil, alignement cervical, oreillers et récupération nocturne.",
+      "Healthy sleeping positions, cervical alignment, pillows, and overnight spinal recovery.",
   },
   {
-    slug: "sport",
-    label: "Sport",
+    slug: "fitness",
+    label: "Fitness",
     description:
-      "Mobilité thoracique, gainage doux, étirements et prévention des tensions dorsales.",
+      "Thoracic mobility, gentle core stability, daily stretches, and tension prevention.",
   },
   {
-    slug: "equipement",
-    label: "Équipement",
+    slug: "gear",
+    label: "Gear",
     description:
-      "Guides d'achat objectifs : chaises ergonomiques, bureaux assis-debout et accessoires.",
+      "Objective buying guides for ergonomic chairs, sit-stand desks, and supportive accessories.",
   },
 ] as const;
 
@@ -66,8 +66,8 @@ export function getCategoryBySlug(slug: string): CategoryMeta | undefined {
 }
 
 export const NAV_LINKS = [
-  { href: "/", label: "Accueil" },
+  { href: "/", label: "Home" },
   { href: "/blog", label: "Blog" },
-  { href: "/diagnostic-posture", label: "Diagnostic Posture" },
-  { href: "/a-propos", label: "À propos" },
+  { href: "/posture-check", label: "Posture Check" },
+  { href: "/about", label: "About" },
 ] as const;

@@ -16,10 +16,10 @@ import { ArticleCard } from "@/components/blog/ArticleCard";
 import { NewsletterForm } from "@/components/marketing/NewsletterForm";
 
 const CATEGORY_ICONS = {
-  bureau: Monitor,
-  sommeil: Moon,
-  sport: Activity,
-  equipement: Armchair,
+  desk: Monitor,
+  sleep: Moon,
+  fitness: Activity,
+  gear: Armchair,
 } as const;
 
 export default function HomePage() {
@@ -27,7 +27,7 @@ export default function HomePage() {
 
   return (
     <div className="pb-6">
-      {/* 1. HERO ÉDITORIAL */}
+      {/* 1. EDITORIAL HERO */}
       <section className="relative overflow-hidden border-b border-charcoal/6 bg-gradient-to-b from-alabaster via-alabaster to-sand/45">
         <div
           aria-hidden="true"
@@ -42,43 +42,43 @@ export default function HomePage() {
           <div className="lg:col-span-6">
             <span className="glass-pill inline-flex items-center gap-2 rounded-full px-3.5 py-1.5 text-[11px] font-medium uppercase tracking-[0.18em] text-sage-600">
               <Feather className="h-3.5 w-3.5" strokeWidth={1.6} aria-hidden="true" />
-              Journal &amp; Ergonomie au quotidien
+              Journal &amp; Everyday Ergonomics
             </span>
 
             <h1 className="mt-6 font-serif text-4xl font-medium leading-[1.08] tracking-tight text-charcoal sm:text-5xl lg:text-[3.45rem]">
-              Habiter son poste et son dos avec{" "}
-              <span className="italic text-sage-600">justesse</span>, confort et sérénité.
+              Inhabit your desk and your spine with{" "}
+              <span className="italic text-sage-600">ease</span>, alignment, and calm.
             </h1>
 
             <p className="mt-6 max-w-xl text-base leading-relaxed text-warm-gray sm:text-lg">
-              Guides ergonomiques fondés sur la biomécanique pour libérer vos
-              cervicales, préserver vos lombaires et aménager un espace de travail
-              vraiment respectueux de votre corps.
+              Biomechanics-informed guides to relieve neck and lower-back
+              tension, fine-tune your workstation, and build sustainable posture
+              habits across work, sleep, and daily movement.
             </p>
 
             <div className="mt-8 flex flex-wrap items-center gap-3.5">
-              <Link href="/diagnostic-posture" className="btn-primary">
+              <Link href="/posture-check" className="btn-primary">
                 <Sparkles className="h-4 w-4" strokeWidth={1.7} aria-hidden="true" />
-                Faire mon diagnostic gratuit
+                Take the Free Posture Check
               </Link>
               <Link href="/blog" className="btn-secondary">
                 <BookOpen className="h-4 w-4" strokeWidth={1.7} aria-hidden="true" />
-                Explorer le journal
+                Explore the journal
               </Link>
             </div>
 
             <dl className="mt-10 grid max-w-md grid-cols-3 gap-4 border-t border-charcoal/8 pt-6">
               <div>
                 <dt className="text-[11px] uppercase tracking-[0.14em] text-warm-gray">
-                  Approche
+                  Approach
                 </dt>
                 <dd className="mt-1 font-serif text-lg font-medium text-charcoal">
-                  Biomécanique
+                  Biomechanics
                 </dd>
               </div>
               <div>
                 <dt className="text-[11px] uppercase tracking-[0.14em] text-warm-gray">
-                  Bilan IA
+                  AI Check
                 </dt>
                 <dd className="mt-1 font-serif text-lg font-medium text-sage-600">
                   5 questions
@@ -99,7 +99,7 @@ export default function HomePage() {
             <div className="relative overflow-hidden rounded-[2rem] border border-white/80 bg-sand shadow-soft">
               <Image
                 src="/images/hero-ergonomie.jpg"
-                alt="Poste de travail ergonomique lumineux aux teintes albâtre, bois clair et vert sauge"
+                alt="Sunlit minimalist ergonomic home workspace in warm alabaster, natural oak, and muted sage tones"
                 width={1200}
                 height={900}
                 priority
@@ -110,16 +110,16 @@ export default function HomePage() {
 
             <div className="glass-card mt-4 rounded-2xl p-4 sm:absolute sm:-bottom-6 sm:-left-6 sm:mt-0 sm:max-w-xs sm:p-5">
               <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-sage-600">
-                Outil offert · 1 minute
+                Free Tool · 1 Minute
               </p>
               <p className="mt-1 font-serif text-lg font-medium leading-snug text-charcoal">
-                Recevez votre routine d&apos;étirements sur-mesure adaptée à votre poste.
+                Get a tailored stretching routine built around your exact desk setup.
               </p>
               <Link
-                href="/diagnostic-posture"
+                href="/posture-check"
                 className="mt-2.5 inline-flex items-center gap-1 text-xs font-medium text-sage-600 transition-colors hover:text-charcoal"
               >
-                Lancer le diagnostic posture
+                Start your posture check
                 <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
               </Link>
             </div>
@@ -127,32 +127,32 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* 2. ARTICLES PILIERS / À LA UNE */}
+      {/* 2. FEATURED ARTICLES */}
       <section
-        aria-labelledby="articles-recents-titre"
+        aria-labelledby="recent-articles-heading"
         className="mx-auto max-w-6xl px-4 pt-20 sm:px-6 sm:pt-24 lg:px-8"
       >
         <div className="flex flex-col items-start justify-between gap-4 sm:flex-row sm:items-end">
           <div>
             <span className="text-xs font-semibold uppercase tracking-[0.18em] text-sage-600">
-              Articles piliers
+              Pillar Guides
             </span>
             <h2
-              id="articles-recents-titre"
+              id="recent-articles-heading"
               className="mt-2 font-serif text-3xl font-medium text-charcoal sm:text-4xl"
             >
-              À la une du journal
+              Latest from the journal
             </h2>
             <p className="mt-2 max-w-xl text-sm leading-relaxed text-warm-gray sm:text-base">
-              Des dossiers documentés et accessibles pour ajuster votre poste,
-              protéger votre colonne la nuit et choisir un matériel durable.
+              Clear, actionable guides to dial in your workspace, protect your
+              spine overnight, and choose supportive gear that actually lasts.
             </p>
           </div>
           <Link
             href="/blog"
             className="inline-flex items-center gap-1.5 text-sm font-medium text-sage-600 transition-colors hover:text-charcoal"
           >
-            Tous les articles
+            All articles
             <ArrowRight className="h-4 w-4" strokeWidth={1.75} aria-hidden="true" />
           </Link>
         </div>
@@ -164,9 +164,9 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* 3. MISE EN AVANT DIAGNOSTIC POSTURE (GEMINI) */}
+      {/* 3. AI POSTURE CHECK SPOTLIGHT */}
       <section
-        aria-labelledby="diagnostic-spotlight-titre"
+        aria-labelledby="posture-check-spotlight-heading"
         className="mx-auto max-w-6xl px-4 pt-24 sm:px-6 lg:px-8"
       >
         <div className="relative overflow-hidden rounded-[2rem] border border-sage-500/20 bg-sand/70 p-7 sm:p-10 lg:p-14">
@@ -174,45 +174,44 @@ export default function HomePage() {
             <div className="lg:col-span-6">
               <span className="glass-pill inline-flex items-center gap-2 rounded-full px-3.5 py-1 text-[11px] font-medium uppercase tracking-[0.16em] text-sage-600">
                 <Sparkles className="h-3.5 w-3.5" strokeWidth={1.6} aria-hidden="true" />
-                Diagnostic Posture IA
+                AI Posture Check
               </span>
               <h2
-                id="diagnostic-spotlight-titre"
+                id="posture-check-spotlight-heading"
                 className="mt-4 font-serif text-3xl font-medium leading-tight text-charcoal sm:text-4xl"
               >
-                Libérez votre nuque et vos lombaires avec une routine{" "}
-                <span className="italic text-sage-600">pensée pour vous</span>.
+                Release neck and lower-back stiffness with a routine{" "}
+                <span className="italic text-sage-600">built for you</span>.
               </h2>
               <p className="mt-4 text-sm leading-relaxed text-warm-gray sm:text-base">
-                En 5 questions simples (temps assis, zones sensibles, matériel
-                utilisé), notre assistant propulsé par{" "}
+                Answer 5 quick questions about your sitting hours, tight spots,
+                and desk setup. Our ergonomic assistant powered by{" "}
                 <strong className="font-medium text-charcoal">Google Gemini</strong>{" "}
-                compose votre séance d&apos;étirements douce ainsi que 3 réglages
-                immédiats pour votre bureau.
+                crafts a gentle stretching plan plus 3 immediate desk tweaks.
               </p>
 
               <div className="mt-6 grid gap-3 sm:grid-cols-2">
                 <div className="glass-card rounded-2xl p-4">
                   <p className="font-serif text-lg font-medium text-charcoal">
-                    4 étirements guidés
+                    4 guided stretches
                   </p>
                   <p className="mt-1 text-xs leading-relaxed text-warm-gray">
-                    Étapes claires, durée précise et repère respiratoire sans matériel.
+                    Step-by-step instructions, timing, and breathing cues with no gear needed.
                   </p>
                 </div>
                 <div className="glass-card rounded-2xl p-4">
                   <p className="font-serif text-lg font-medium text-charcoal">
-                    3 réglages concrets
+                    3 desk adjustments
                   </p>
                   <p className="mt-1 text-xs leading-relaxed text-warm-gray">
-                    Adaptés à votre poste réel : laptop, écran externe ou assis-debout.
+                    Tailored to your real setup: laptop, external display, or sit-stand desk.
                   </p>
                 </div>
               </div>
 
               <div className="mt-8">
-                <Link href="/diagnostic-posture" className="btn-primary">
-                  Commencer mon diagnostic gratuit
+                <Link href="/posture-check" className="btn-primary">
+                  Start my free posture check
                   <ArrowRight className="h-4 w-4" strokeWidth={1.75} aria-hidden="true" />
                 </Link>
               </div>
@@ -222,7 +221,7 @@ export default function HomePage() {
               <div className="overflow-hidden rounded-3xl border border-white/75 bg-white/50 shadow-soft">
                 <Image
                   src="/images/posts/poste-travail-ergonomique.jpg"
-                  alt="Bureau ergonomique minimaliste baigné de lumière naturelle"
+                  alt="Warm oak ergonomic desk workstation in soft natural window light"
                   width={1200}
                   height={750}
                   sizes="(max-width: 1024px) 100vw, 50vw"
@@ -234,20 +233,20 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* 4. NOS 4 PILIERS */}
+      {/* 4. FOUR PILLARS */}
       <section
-        aria-labelledby="piliers-titre"
+        aria-labelledby="pillars-heading"
         className="mx-auto max-w-6xl px-4 pt-24 sm:px-6 lg:px-8"
       >
         <div className="max-w-2xl">
           <span className="text-xs font-semibold uppercase tracking-[0.18em] text-sage-600">
-            Nos 4 piliers
+            Our 4 Pillars
           </span>
           <h2
-            id="piliers-titre"
+            id="pillars-heading"
             className="mt-2 font-serif text-3xl font-medium text-charcoal sm:text-4xl"
           >
-            Une approche globale de votre posture
+            A complete approach to posture
           </h2>
         </div>
 
@@ -257,7 +256,7 @@ export default function HomePage() {
             return (
               <Link
                 key={category.slug}
-                href={`/blog?categorie=${category.slug}`}
+                href={`/blog?category=${category.slug}`}
                 className="glass-card group flex flex-col rounded-3xl p-6 transition-all duration-300 hover:-translate-y-1 hover:shadow-glass"
               >
                 <span className="inline-flex h-11 w-11 items-center justify-center rounded-2xl bg-sand text-sage-600 transition-colors group-hover:bg-sage-600 group-hover:text-alabaster">
@@ -277,7 +276,7 @@ export default function HomePage() {
 
       {/* 5. NEWSLETTER */}
       <div className="mx-auto max-w-6xl px-4 pt-24 sm:px-6 lg:px-8">
-        <NewsletterForm source="accueil" />
+        <NewsletterForm source="home" />
       </div>
     </div>
   );

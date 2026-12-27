@@ -2,7 +2,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { Clock, ArrowUpRight } from "lucide-react";
 import { getCategoryBySlug } from "@/lib/config";
-import { formatDateFr, type PostSummary } from "@/lib/posts";
+import { formatDateEn, type PostSummary } from "@/lib/posts";
 
 interface ArticleCardProps {
   post: PostSummary;
@@ -36,7 +36,7 @@ export function ArticleCard({ post, priority = false }: ArticleCardProps) {
 
       <div className="flex flex-1 flex-col p-6">
         <div className="flex items-center gap-3 text-xs text-warm-gray">
-          <time dateTime={post.date}>{formatDateFr(post.date)}</time>
+          <time dateTime={post.date}>{formatDateEn(post.date)}</time>
           <span aria-hidden="true">•</span>
           <span className="inline-flex items-center gap-1">
             <Clock className="h-3.5 w-3.5 text-sage-600" strokeWidth={1.6} aria-hidden="true" />
@@ -57,7 +57,7 @@ export function ArticleCard({ post, priority = false }: ArticleCardProps) {
             href={`/blog/${post.slug}`}
             className="inline-flex items-center gap-1.5 text-sm font-medium text-sage-600 transition-colors hover:text-charcoal"
           >
-            <span>Lire l&apos;article</span>
+            <span>Read article</span>
             <ArrowUpRight
               className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
               strokeWidth={1.75}

@@ -16,8 +16,8 @@ interface AdSlotProps {
 }
 
 /**
- * Emplacement publicitaire Google AdSense non intrusif.
- * Complètement désactivé (rend null) tant que NEXT_PUBLIC_ADSENSE_ID n'est pas configuré.
+ * Non-intrusive Google AdSense ad slot.
+ * Completely inactive (renders null) until NEXT_PUBLIC_ADSENSE_ID is configured.
  */
 export function AdSlot({
   slot,
@@ -33,7 +33,7 @@ export function AdSlot({
     try {
       (window.adsbygoogle = window.adsbygoogle || []).push({});
     } catch {
-      // Ignore AdSense initialization errors (ex: adblocker ou script en chargement)
+      // Ignore AdSense initialization errors (e.g., ad blockers or script still loading)
     }
   }, [adsenseId]);
 
@@ -43,11 +43,11 @@ export function AdSlot({
 
   return (
     <aside
-      aria-label="Espace publicitaire"
-      className={`my-8 overflow-hidden rounded-2xl border border-border bg-surface-soft/60 p-4 text-center ${className}`}
+      aria-label="Advertisement"
+      className={`my-8 overflow-hidden rounded-2xl border border-charcoal/8 bg-sand/40 p-4 text-center ${className}`}
     >
-      <p className="mb-2 text-[11px] font-medium uppercase tracking-wider text-ink-500">
-        Publicité
+      <p className="mb-2 text-[11px] font-medium uppercase tracking-wider text-warm-gray">
+        Advertisement
       </p>
       <div className="min-h-[100px] w-full">
         <ins

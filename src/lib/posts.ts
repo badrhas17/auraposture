@@ -87,9 +87,9 @@ function collectHeadingsPlugin(headings: TocHeading[]) {
   };
 }
 
-function formatReadingTimeFr(minutes: number): string {
+function formatReadingTimeEn(minutes: number): string {
   const rounded = Math.max(1, Math.ceil(minutes));
-  return `${rounded} min de lecture`;
+  return `${rounded} min read`;
 }
 
 export const getAllPosts = cache((): PostSummary[] => {
@@ -114,7 +114,7 @@ export const getAllPosts = cache((): PostSummary[] => {
       slug,
       tags: Array.isArray(frontmatter.tags) ? frontmatter.tags : [],
       readingMinutes: Math.max(1, Math.ceil(stats.minutes)),
-      readingLabel: formatReadingTimeFr(stats.minutes),
+      readingLabel: formatReadingTimeEn(stats.minutes),
     };
   });
 
@@ -152,7 +152,7 @@ export const getPostBySlug = cache(
       slug: safeSlug,
       tags: Array.isArray(frontmatter.tags) ? frontmatter.tags : [],
       readingMinutes: Math.max(1, Math.ceil(stats.minutes)),
-      readingLabel: formatReadingTimeFr(stats.minutes),
+      readingLabel: formatReadingTimeEn(stats.minutes),
       headings,
       Content: compiled.default as CompiledPost["Content"],
     };
@@ -183,10 +183,10 @@ export function getRelatedPosts(
     .map((entry) => entry.post);
 }
 
-export function formatDateFr(isoDate: string): string {
-  return new Intl.DateTimeFormat("fr-FR", {
-    day: "numeric",
+export function formatDateEn(isoDate: string): string {
+  return new Intl.DateTimeFormat("en-US", {
     month: "long",
+    day: "numeric",
     year: "numeric",
   }).format(new Date(isoDate));
 }

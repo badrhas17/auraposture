@@ -20,25 +20,25 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.9,
     },
     {
-      url: `${SITE_CONFIG.url}/diagnostic-posture`,
+      url: `${SITE_CONFIG.url}/posture-check`,
       lastModified: now,
       changeFrequency: "monthly",
       priority: 0.9,
     },
     {
-      url: `${SITE_CONFIG.url}/a-propos`,
+      url: `${SITE_CONFIG.url}/about`,
       lastModified: now,
       changeFrequency: "monthly",
       priority: 0.6,
     },
     {
-      url: `${SITE_CONFIG.url}/mentions-legales`,
+      url: `${SITE_CONFIG.url}/legal-notice`,
       lastModified: now,
       changeFrequency: "yearly",
       priority: 0.3,
     },
     {
-      url: `${SITE_CONFIG.url}/politique-de-confidentialite`,
+      url: `${SITE_CONFIG.url}/privacy-policy`,
       lastModified: now,
       changeFrequency: "yearly",
       priority: 0.3,
@@ -46,7 +46,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   ];
 
   const categoryRoutes: MetadataRoute.Sitemap = CATEGORIES.map((category) => ({
-    url: `${SITE_CONFIG.url}/blog?categorie=${category.slug}`,
+    url: `${SITE_CONFIG.url}/blog?category=${category.slug}`,
     lastModified: now,
     changeFrequency: "weekly",
     priority: 0.7,

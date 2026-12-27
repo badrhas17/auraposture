@@ -13,7 +13,7 @@ export function CategoryFilter({
   totalCount,
 }: CategoryFilterProps) {
   return (
-    <nav aria-label="Filtrer les articles par catégorie" className="mb-10">
+    <nav aria-label="Filter articles by category" className="mb-10">
       <ul className="flex flex-wrap gap-2.5">
         <li>
           <Link
@@ -25,7 +25,7 @@ export function CategoryFilter({
                 : "border-charcoal/12 bg-white/75 text-charcoal/85 backdrop-blur-sm hover:border-sage-500/40 hover:bg-sand/70"
             }`}
           >
-            <span>Tous les articles</span>
+            <span>All articles</span>
             <span
               className={`rounded-full px-1.5 py-0.5 text-xs ${
                 !activeCategory
@@ -45,7 +45,7 @@ export function CategoryFilter({
           return (
             <li key={category.slug}>
               <Link
-                href={`/blog?categorie=${category.slug}`}
+                href={`/blog?category=${category.slug}`}
                 aria-current={isActive ? "page" : undefined}
                 className={`inline-flex items-center gap-2 rounded-full border px-4 py-2 text-sm font-medium transition-all ${
                   isActive

@@ -17,40 +17,60 @@ import {
 } from "lucide-react";
 import type { PostureDiagnosticInput, PostureRoutine } from "@/lib/gemini";
 
-const SITTING_OPTIONS: { value: PostureDiagnosticInput["sittingHours"]; label: string; hint: string }[] = [
-  { value: "moins-4h", label: "Moins de 4 heures", hint: "Journée majoritairement mobile" },
-  { value: "4-6h", label: "Entre 4 et 6 heures", hint: "Rythme mixte bureau / déplacements" },
-  { value: "6-8h", label: "Entre 6 et 8 heures", hint: "Journée classique devant écran" },
-  { value: "plus-8h", label: "Plus de 8 heures", hint: "Sédentarité prolongée (travail + loisirs)" },
+const SITTING_OPTIONS: {
+  value: PostureDiagnosticInput["sittingHours"];
+  label: string;
+  hint: string;
+}[] = [
+  { value: "under-4h", label: "Under 4 hours", hint: "Mostly active or mobile day" },
+  { value: "4-6h", label: "4 to 6 hours", hint: "Mixed desk work and movement" },
+  { value: "6-8h", label: "6 to 8 hours", hint: "Standard full-time screen day" },
+  { value: "over-8h", label: "Over 8 hours", hint: "Extended sitting (work + evenings)" },
 ];
 
-const PAIN_OPTIONS: { value: PostureDiagnosticInput["painAreas"][number]; label: string; hint: string }[] = [
-  { value: "nuque-cervicales", label: "Nuque & cervicales", hint: "Raideur, tête projetée vers l'avant" },
-  { value: "epaules-trapezes", label: "Épaules & trapèzes", hint: "Tensions en haut du dos, nœuds musculaires" },
-  { value: "haut-du-dos", label: "Milieu du dos (dorsales)", hint: "Dos voûté, fatigue entre les omoplates" },
-  { value: "lombaires", label: "Bas du dos (lombaires)", hint: "Barre lombaire en fin de journée" },
-  { value: "poignets-avant-bras", label: "Poignets & avant-bras", hint: "Fatigue clavier / souris" },
-  { value: "prevention", label: "Aucune douleur marquée", hint: "Je souhaite surtout prévenir" },
+const PAIN_OPTIONS: {
+  value: PostureDiagnosticInput["painAreas"][number];
+  label: string;
+  hint: string;
+}[] = [
+  { value: "neck-cervical", label: "Neck & cervical spine", hint: "Stiffness, forward-head posture" },
+  { value: "shoulders-traps", label: "Shoulders & upper traps", hint: "Tightness or knots across the upper back" },
+  { value: "upper-back", label: "Mid & upper back", hint: "Rounded shoulders, fatigue between shoulder blades" },
+  { value: "lower-back", label: "Lower back (lumbar)", hint: "Aching or stiffness late in the day" },
+  { value: "wrists-forearms", label: "Wrists & forearms", hint: "Typing or mouse fatigue" },
+  { value: "prevention", label: "No major pain", hint: "Focused on preventive mobility" },
 ];
 
-const WORKSTATION_OPTIONS: { value: PostureDiagnosticInput["workstation"]; label: string; hint: string }[] = [
-  { value: "laptop-seul", label: "Ordinateur portable seul", hint: "Posé directement sur le bureau sans support" },
-  { value: "ecran-chaise-standard", label: "Écran externe + chaise standard", hint: "Poste classique peu réglable" },
-  { value: "ergonomique-assis-debout", label: "Chaise ergonomique / assis-debout", hint: "Poste déjà partiellement équipé" },
-  { value: "poste-improvise", label: "Poste improvisé", hint: "Table à manger, canapé ou nomade" },
+const WORKSTATION_OPTIONS: {
+  value: PostureDiagnosticInput["workstation"];
+  label: string;
+  hint: string;
+}[] = [
+  { value: "laptop-only", label: "Laptop directly on desk", hint: "No stand or external keyboard" },
+  { value: "external-monitor-standard-chair", label: "External monitor + standard chair", hint: "Basic desk with limited adjustments" },
+  { value: "ergonomic-sit-stand", label: "Ergonomic chair / sit-stand desk", hint: "Partially or fully ergonomic setup" },
+  { value: "improvised-setup", label: "Improvised setup", hint: "Dining table, sofa, or working on the go" },
 ];
 
-const ACTIVITY_OPTIONS: { value: PostureDiagnosticInput["activityLevel"]; label: string; hint: string }[] = [
-  { value: "sedentaire", label: "Peu actif", hint: "Moins d'une séance sportive par semaine" },
-  { value: "modere", label: "Modéré", hint: "1 à 2 séances par semaine (marche, sport doux)" },
-  { value: "regulier", label: "Régulier", hint: "3 séances ou plus par semaine" },
+const ACTIVITY_OPTIONS: {
+  value: PostureDiagnosticInput["activityLevel"];
+  label: string;
+  hint: string;
+}[] = [
+  { value: "sedentary", label: "Low activity", hint: "Less than 1 workout session per week" },
+  { value: "moderate", label: "Moderate", hint: "1–2 sessions per week (walking, mobility, light training)" },
+  { value: "regular", label: "Regular", hint: "3 or more sessions per week" },
 ];
 
-const TIMING_OPTIONS: { value: PostureDiagnosticInput["painTiming"]; label: string; hint: string }[] = [
-  { value: "matin", label: "Surtout le matin au réveil", hint: "Raideur nocturne ou oreiller/matelas" },
-  { value: "milieu-journee", label: "Dès le milieu de journée", hint: "Apparition rapide au poste de travail" },
-  { value: "fin-journee", label: "En fin de journée", hint: "Accumulation de la fatigue posturale" },
-  { value: "prevention", label: "Pas de moment précis", hint: "Objectif bien-être & mobilité générale" },
+const TIMING_OPTIONS: {
+  value: PostureDiagnosticInput["painTiming"];
+  label: string;
+  hint: string;
+}[] = [
+  { value: "morning", label: "First thing in the morning", hint: "Overnight stiffness or pillow/mattress misalignment" },
+  { value: "midday", label: "By midday at work", hint: "Tension builds early in the workday" },
+  { value: "end-of-day", label: "At the end of the day", hint: "Cumulative fatigue from hours of sitting" },
+  { value: "prevention", label: "No specific timing", hint: "Looking for a steady daily routine" },
 ];
 
 const TOTAL_STEPS = 5;
@@ -58,11 +78,16 @@ const TOTAL_STEPS = 5;
 export function PostureDiagnosticForm() {
   const legendRef = useRef<HTMLLegendElement>(null);
   const [step, setStep] = useState(1);
-  const [sittingHours, setSittingHours] = useState<PostureDiagnosticInput["sittingHours"]>("6-8h");
-  const [painAreas, setPainAreas] = useState<PostureDiagnosticInput["painAreas"]>(["nuque-cervicales"]);
-  const [workstation, setWorkstation] = useState<PostureDiagnosticInput["workstation"]>("laptop-seul");
-  const [activityLevel, setActivityLevel] = useState<PostureDiagnosticInput["activityLevel"]>("modere");
-  const [painTiming, setPainTiming] = useState<PostureDiagnosticInput["painTiming"]>("fin-journee");
+  const [sittingHours, setSittingHours] =
+    useState<PostureDiagnosticInput["sittingHours"]>("6-8h");
+  const [painAreas, setPainAreas] =
+    useState<PostureDiagnosticInput["painAreas"]>(["neck-cervical"]);
+  const [workstation, setWorkstation] =
+    useState<PostureDiagnosticInput["workstation"]>("laptop-only");
+  const [activityLevel, setActivityLevel] =
+    useState<PostureDiagnosticInput["activityLevel"]>("moderate");
+  const [painTiming, setPainTiming] =
+    useState<PostureDiagnosticInput["painTiming"]>("end-of-day");
 
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -104,7 +129,7 @@ export function PostureDiagnosticForm() {
     setError(null);
 
     try {
-      const response = await fetch("/api/diagnostic-posture", {
+      const response = await fetch("/api/posture-check", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
@@ -123,7 +148,7 @@ export function PostureDiagnosticForm() {
       };
 
       if (!response.ok || !data.routine) {
-        setError(data.error || "Impossible de générer la routine. Réessayez.");
+        setError(data.error || "Unable to generate your routine. Please try again.");
         return;
       }
 
@@ -132,7 +157,7 @@ export function PostureDiagnosticForm() {
         source: data.source || "gemini",
       });
     } catch {
-      setError("Erreur de connexion au serveur. Vérifiez votre connexion et réessayez.");
+      setError("Network error while reaching the server. Please check your connection and retry.");
     } finally {
       setLoading(false);
     }
@@ -145,13 +170,13 @@ export function PostureDiagnosticForm() {
       `AuraPosture — ${routine.postureProfile}`,
       routine.summary,
       "",
-      "ROUTINE D'ÉTIREMENTS :",
+      "STRETCHING ROUTINE:",
       ...routine.exercises.map(
         (ex, i) =>
-          `${i + 1}. ${ex.name} (${ex.duration} · ${ex.targetArea})\n   - ${ex.steps.join("\n   - ")}\n   Respiration : ${ex.breathingTip}`
+          `${i + 1}. ${ex.name} (${ex.duration} · ${ex.targetArea})\n   - ${ex.steps.join("\n   - ")}\n   Breathing: ${ex.breathingTip}`
       ),
       "",
-      "AJUSTEMENTS ERGONOMIQUES :",
+      "ERGONOMIC WORKSTATION ADJUSTMENTS:",
       ...routine.ergonomicAdjustments.map((adj) => `- ${adj}`),
     ].join("\n");
 
@@ -160,7 +185,7 @@ export function PostureDiagnosticForm() {
       setCopied(true);
       setTimeout(() => setCopied(false), 2500);
     } catch {
-      // Clipboard indisponible
+      // Clipboard unavailable
     }
   }
 
@@ -181,27 +206,26 @@ export function PostureDiagnosticForm() {
           >
             <Info className="mt-0.5 h-4 w-4 shrink-0 text-sage-600" aria-hidden="true" />
             <p>
-              <strong>Mode aperçu local :</strong> cette routine a été générée via le moteur de
-              démonstration local car <code>GEMINI_API_KEY</code> n&apos;est pas encore renseignée
-              dans <code>.env.local</code>. Ajoutez votre clé Google AI Studio pour activer la
-              génération personnalisée en direct via Gemini.
+              <strong>Local preview mode:</strong> this routine was generated by the local fallback
+              because <code>GEMINI_API_KEY</code> is not set in <code>.env.local</code>. Add your
+              Google AI Studio key to enable live Gemini generation.
             </p>
           </div>
         ) : null}
 
-        <div className="rounded-3xl border border-sage-200 bg-surface p-6 shadow-xs sm:p-8">
+        <div className="glass-card rounded-3xl p-6 sm:p-8">
           <div className="flex flex-wrap items-center justify-between gap-3">
             <div className="flex flex-wrap items-center gap-2">
               <span className="inline-flex items-center gap-1.5 rounded-full bg-sage-100 px-3 py-1 text-xs font-semibold text-sage-800">
                 <Sparkles className="h-3.5 w-3.5" aria-hidden="true" />
                 <span>{routine.postureProfile}</span>
               </span>
-              <span className="rounded-full border border-border bg-surface-soft px-3 py-1 text-xs font-medium text-ink-700">
-                Vigilance : {routine.vigilanceLevel}
+              <span className="rounded-full border border-charcoal/10 bg-sand/70 px-3 py-1 text-xs font-medium text-charcoal">
+                Priority: {routine.vigilanceLevel}
               </span>
-              <span className="inline-flex items-center gap-1 rounded-full border border-border bg-surface-soft px-3 py-1 text-xs font-medium text-ink-700">
+              <span className="inline-flex items-center gap-1 rounded-full border border-charcoal/10 bg-sand/70 px-3 py-1 text-xs font-medium text-charcoal">
                 <Clock className="h-3.5 w-3.5 text-sage-600" aria-hidden="true" />
-                {routine.estimatedDurationMinutes} min / séance
+                {routine.estimatedDurationMinutes} min / session
               </span>
             </div>
 
@@ -209,73 +233,73 @@ export function PostureDiagnosticForm() {
               <button
                 type="button"
                 onClick={handleCopyRoutine}
-                className="inline-flex min-h-10 items-center gap-1.5 rounded-lg border border-border bg-surface px-3 py-1.5 text-xs font-medium text-ink-700 hover:bg-surface-soft"
+                className="inline-flex min-h-10 items-center gap-1.5 rounded-full border border-charcoal/12 bg-white px-3.5 py-1.5 text-xs font-medium text-charcoal hover:bg-sand/70"
               >
                 {copied ? (
                   <Check className="h-3.5 w-3.5 text-sage-600" aria-hidden="true" />
                 ) : (
                   <Copy className="h-3.5 w-3.5" aria-hidden="true" />
                 )}
-                <span>{copied ? "Copié" : "Copier"}</span>
+                <span>{copied ? "Copied" : "Copy"}</span>
               </button>
               <button
                 type="button"
                 onClick={() => window.print()}
-                className="inline-flex min-h-10 items-center gap-1.5 rounded-lg border border-border bg-surface px-3 py-1.5 text-xs font-medium text-ink-700 hover:bg-surface-soft"
+                className="inline-flex min-h-10 items-center gap-1.5 rounded-full border border-charcoal/12 bg-white px-3.5 py-1.5 text-xs font-medium text-charcoal hover:bg-sand/70"
               >
                 <Printer className="h-3.5 w-3.5" aria-hidden="true" />
-                <span>Imprimer</span>
+                <span>Print</span>
               </button>
             </div>
           </div>
 
-          <p className="mt-5 text-base leading-relaxed text-ink-700">
+          <p className="mt-5 text-base leading-relaxed text-charcoal/85">
             {routine.summary}
           </p>
         </div>
 
-        <section aria-labelledby="routine-exercices-titre">
+        <section aria-labelledby="routine-exercises-heading">
           <h2
-            id="routine-exercices-titre"
-            className="font-display text-2xl font-bold text-ink-900"
+            id="routine-exercises-heading"
+            className="font-serif text-3xl font-medium text-charcoal"
           >
-            Votre routine d&apos;étirements personnalisée
+            Your personalized stretching routine
           </h2>
 
           <div className="mt-5 grid gap-5 md:grid-cols-2">
             {routine.exercises.map((exercise, index) => (
               <article
                 key={`${exercise.name}-${index}`}
-                className="flex flex-col rounded-2xl border border-border bg-surface p-6"
+                className="glass-card flex flex-col rounded-3xl p-6"
               >
                 <div>
-                  <span className="text-xs font-semibold uppercase tracking-wider text-sage-600">
-                    Exercice {index + 1} · {exercise.targetArea}
+                  <span className="text-xs font-semibold uppercase tracking-[0.14em] text-sage-600">
+                    Exercise {index + 1} · {exercise.targetArea}
                   </span>
-                  <h3 className="mt-1 font-display text-lg font-bold text-ink-900">
+                  <h3 className="mt-1 font-serif text-2xl font-medium text-charcoal">
                     {exercise.name}
                   </h3>
                 </div>
 
-                <div className="mt-3 flex flex-wrap gap-2 text-xs text-ink-500">
-                  <span className="rounded-md bg-surface-soft px-2.5 py-1 font-medium text-ink-700">
-                    Durée : {exercise.duration}
+                <div className="mt-3 flex flex-wrap gap-2 text-xs text-warm-gray">
+                  <span className="rounded-full bg-sand/80 px-3 py-1 font-medium text-charcoal">
+                    Duration: {exercise.duration}
                   </span>
-                  <span className="rounded-md bg-surface-soft px-2.5 py-1 font-medium text-ink-700">
-                    Fréquence : {exercise.frequency}
+                  <span className="rounded-full bg-sand/80 px-3 py-1 font-medium text-charcoal">
+                    Frequency: {exercise.frequency}
                   </span>
                 </div>
 
-                <ol className="mt-4 flex-1 list-decimal space-y-2 pl-5 text-sm leading-relaxed text-ink-700">
+                <ol className="mt-4 flex-1 list-decimal space-y-2 pl-5 text-sm leading-relaxed text-charcoal/85">
                   {exercise.steps.map((stepText, stepIdx) => (
                     <li key={stepIdx}>{stepText}</li>
                   ))}
                 </ol>
 
-                <div className="mt-4 flex items-start gap-2 rounded-xl bg-sage-50 p-3 text-xs leading-relaxed text-sage-900">
+                <div className="mt-4 flex items-start gap-2 rounded-2xl bg-sage-50 p-3.5 text-xs leading-relaxed text-sage-900">
                   <Wind className="mt-0.5 h-4 w-4 shrink-0 text-sage-600" aria-hidden="true" />
                   <span>
-                    <strong>Respiration :</strong> {exercise.breathingTip}
+                    <strong>Breathing cue:</strong> {exercise.breathingTip}
                   </span>
                 </div>
               </article>
@@ -284,19 +308,19 @@ export function PostureDiagnosticForm() {
         </section>
 
         <section
-          aria-labelledby="ajustements-poste-titre"
-          className="rounded-3xl border border-border bg-surface-soft/80 p-6 sm:p-8"
+          aria-labelledby="workstation-adjustments-heading"
+          className="rounded-3xl border border-sage-500/20 bg-sand/70 p-6 sm:p-8"
         >
           <h2
-            id="ajustements-poste-titre"
-            className="font-display text-xl font-bold text-ink-900"
+            id="workstation-adjustments-heading"
+            className="font-serif text-2xl font-medium text-charcoal"
           >
-            3 ajustements immédiats pour votre poste
+            3 immediate workstation adjustments
           </h2>
-          <ul className="mt-4 space-y-3 text-sm leading-relaxed text-ink-700">
+          <ul className="mt-4 space-y-3 text-sm leading-relaxed text-charcoal/85">
             {routine.ergonomicAdjustments.map((adjustment, idx) => (
               <li key={idx} className="flex items-start gap-3">
-                <span className="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-sage-600 text-xs font-bold text-white">
+                <span className="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-sage-600 text-xs font-bold text-alabaster">
                   {idx + 1}
                 </span>
                 <span>{adjustment}</span>
@@ -305,7 +329,7 @@ export function PostureDiagnosticForm() {
           </ul>
         </section>
 
-        <div className="flex items-start gap-3 rounded-2xl border border-border bg-surface p-5 text-xs leading-relaxed text-ink-500">
+        <div className="glass-card flex items-start gap-3 rounded-2xl p-5 text-xs leading-relaxed text-warm-gray">
           <ShieldAlert className="mt-0.5 h-5 w-5 shrink-0 text-sage-600" aria-hidden="true" />
           <p>{routine.medicalDisclaimer}</p>
         </div>
@@ -314,10 +338,10 @@ export function PostureDiagnosticForm() {
           <button
             type="button"
             onClick={resetDiagnostic}
-            className="inline-flex min-h-12 items-center gap-2 rounded-full border border-border bg-surface px-5 py-2.5 text-sm font-semibold text-ink-900 hover:bg-sage-50"
+            className="btn-secondary min-h-12"
           >
             <RotateCcw className="h-4 w-4" aria-hidden="true" />
-            <span>Refaire un nouveau diagnostic</span>
+            <span>Start a new posture check</span>
           </button>
         </div>
       </div>
@@ -326,23 +350,22 @@ export function PostureDiagnosticForm() {
 
   return (
     <form
-      action="/api/diagnostic-posture"
+      action="/api/posture-check"
       method="POST"
       onSubmit={handleSubmit}
       className="glass-card rounded-[2rem] p-6 sm:p-10"
     >
-      {/* Indicateur d'avancement accessible */}
       <div className="mb-8">
-        <div className="flex items-center justify-between text-xs font-semibold text-ink-500">
+        <div className="flex items-center justify-between text-xs font-semibold text-warm-gray">
           <span>
-            Question {step} sur {TOTAL_STEPS}
+            Question {step} of {TOTAL_STEPS}
           </span>
-          <span className="text-sage-700">{Math.round((step / TOTAL_STEPS) * 100)} %</span>
+          <span className="text-sage-600">{Math.round((step / TOTAL_STEPS) * 100)}%</span>
         </div>
         <progress
           value={step}
           max={TOTAL_STEPS}
-          aria-label={`Étape ${step} sur ${TOTAL_STEPS}`}
+          aria-label={`Step ${step} of ${TOTAL_STEPS}`}
           className="sr-only"
         />
         <div
@@ -356,18 +379,18 @@ export function PostureDiagnosticForm() {
         </div>
       </div>
 
-      {/* Étape 1 */}
+      {/* Step 1 */}
       {step === 1 ? (
         <fieldset>
           <legend
             ref={legendRef}
             tabIndex={-1}
-            className="font-display text-xl font-bold text-ink-900 focus:outline-none sm:text-2xl"
+            className="font-serif text-2xl font-medium text-charcoal focus:outline-none sm:text-3xl"
           >
-            Combien d&apos;heures passez-vous assis(e) par jour en moyenne ?
+            How many hours do you spend sitting on an average day?
           </legend>
-          <p className="mt-1.5 text-sm text-ink-500">
-            Incluez le travail sur écran, les transports et le temps assis en soirée.
+          <p className="mt-1.5 text-sm text-warm-gray">
+            Include desk work, commuting, and seated screen time in the evening.
           </p>
           <div className="mt-6 grid gap-3 sm:grid-cols-2">
             {SITTING_OPTIONS.map((option) => {
@@ -378,7 +401,7 @@ export function PostureDiagnosticForm() {
                   className={`block min-h-16 cursor-pointer rounded-2xl border p-4 transition-all has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-sage-600 ${
                     selected
                       ? "border-sage-600 bg-sage-50 ring-1 ring-sage-600"
-                      : "border-border bg-surface hover:border-sage-200 hover:bg-surface-soft/60"
+                      : "border-charcoal/10 bg-white/80 hover:border-sage-500/40 hover:bg-sand/50"
                   }`}
                 >
                   <input
@@ -389,10 +412,10 @@ export function PostureDiagnosticForm() {
                     onChange={() => setSittingHours(option.value)}
                     className="sr-only"
                   />
-                  <span className="block font-display text-sm font-bold text-ink-900">
+                  <span className="block font-sans text-sm font-semibold text-charcoal">
                     {option.label}
                   </span>
-                  <span className="mt-1 block text-xs text-ink-500">{option.hint}</span>
+                  <span className="mt-1 block text-xs text-warm-gray">{option.hint}</span>
                 </label>
               );
             })}
@@ -400,18 +423,18 @@ export function PostureDiagnosticForm() {
         </fieldset>
       ) : null}
 
-      {/* Étape 2 */}
+      {/* Step 2 */}
       {step === 2 ? (
         <fieldset>
           <legend
             ref={legendRef}
             tabIndex={-1}
-            className="font-display text-xl font-bold text-ink-900 focus:outline-none sm:text-2xl"
+            className="font-serif text-2xl font-medium text-charcoal focus:outline-none sm:text-3xl"
           >
-            Quelles zones présentent des tensions ou des raideurs ?
+            Which areas feel tight, stiff, or fatigued?
           </legend>
-          <p className="mt-1.5 text-sm text-ink-500">
-            Vous pouvez sélectionner plusieurs zones (ou choisir l&apos;option prévention).
+          <p className="mt-1.5 text-sm text-warm-gray">
+            Select all that apply, or choose preventive care if you have no current pain.
           </p>
           <div className="mt-6 grid gap-3 sm:grid-cols-2">
             {PAIN_OPTIONS.map((option) => {
@@ -422,7 +445,7 @@ export function PostureDiagnosticForm() {
                   className={`flex min-h-16 cursor-pointer items-start justify-between gap-3 rounded-2xl border p-4 transition-all has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-sage-600 ${
                     selected
                       ? "border-sage-600 bg-sage-50 ring-1 ring-sage-600"
-                      : "border-border bg-surface hover:border-sage-200 hover:bg-surface-soft/60"
+                      : "border-charcoal/10 bg-white/80 hover:border-sage-500/40 hover:bg-sand/50"
                   }`}
                 >
                   <input
@@ -434,17 +457,17 @@ export function PostureDiagnosticForm() {
                     className="sr-only"
                   />
                   <div>
-                    <span className="block font-display text-sm font-bold text-ink-900">
+                    <span className="block font-sans text-sm font-semibold text-charcoal">
                       {option.label}
                     </span>
-                    <span className="mt-1 block text-xs text-ink-500">{option.hint}</span>
+                    <span className="mt-1 block text-xs text-warm-gray">{option.hint}</span>
                   </div>
                   <span
                     aria-hidden="true"
                     className={`mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-md border ${
                       selected
                         ? "border-sage-600 bg-sage-600 text-white"
-                        : "border-border bg-white"
+                        : "border-charcoal/20 bg-white"
                     }`}
                   >
                     {selected ? <Check className="h-3.5 w-3.5" /> : null}
@@ -456,18 +479,18 @@ export function PostureDiagnosticForm() {
         </fieldset>
       ) : null}
 
-      {/* Étape 3 */}
+      {/* Step 3 */}
       {step === 3 ? (
         <fieldset>
           <legend
             ref={legendRef}
             tabIndex={-1}
-            className="font-display text-xl font-bold text-ink-900 focus:outline-none sm:text-2xl"
+            className="font-serif text-2xl font-medium text-charcoal focus:outline-none sm:text-3xl"
           >
-            Quel matériel utilisez-vous principalement pour travailler ?
+            What does your primary workstation look like?
           </legend>
-          <p className="mt-1.5 text-sm text-ink-500">
-            Cela nous permet d&apos;adapter les ajustements ergonomiques à votre configuration réelle.
+          <p className="mt-1.5 text-sm text-warm-gray">
+            This lets us tailor ergonomic adjustments to the gear you actually use.
           </p>
           <div className="mt-6 grid gap-3 sm:grid-cols-2">
             {WORKSTATION_OPTIONS.map((option) => {
@@ -478,7 +501,7 @@ export function PostureDiagnosticForm() {
                   className={`block min-h-16 cursor-pointer rounded-2xl border p-4 transition-all has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-sage-600 ${
                     selected
                       ? "border-sage-600 bg-sage-50 ring-1 ring-sage-600"
-                      : "border-border bg-surface hover:border-sage-200 hover:bg-surface-soft/60"
+                      : "border-charcoal/10 bg-white/80 hover:border-sage-500/40 hover:bg-sand/50"
                   }`}
                 >
                   <input
@@ -489,10 +512,10 @@ export function PostureDiagnosticForm() {
                     onChange={() => setWorkstation(option.value)}
                     className="sr-only"
                   />
-                  <span className="block font-display text-sm font-bold text-ink-900">
+                  <span className="block font-sans text-sm font-semibold text-charcoal">
                     {option.label}
                   </span>
-                  <span className="mt-1 block text-xs text-ink-500">{option.hint}</span>
+                  <span className="mt-1 block text-xs text-warm-gray">{option.hint}</span>
                 </label>
               );
             })}
@@ -500,18 +523,18 @@ export function PostureDiagnosticForm() {
         </fieldset>
       ) : null}
 
-      {/* Étape 4 */}
+      {/* Step 4 */}
       {step === 4 ? (
         <fieldset>
           <legend
             ref={legendRef}
             tabIndex={-1}
-            className="font-display text-xl font-bold text-ink-900 focus:outline-none sm:text-2xl"
+            className="font-serif text-2xl font-medium text-charcoal focus:outline-none sm:text-3xl"
           >
-            Quel est votre rythme d&apos;activité physique hebdomadaire ?
+            How active are you during a typical week?
           </legend>
-          <p className="mt-1.5 text-sm text-ink-500">
-            Toute activité compte : marche active, natation, renforcement, yoga, vélo.
+          <p className="mt-1.5 text-sm text-warm-gray">
+            Any regular movement counts: brisk walking, strength training, yoga, swimming, or cycling.
           </p>
           <div className="mt-6 grid gap-3">
             {ACTIVITY_OPTIONS.map((option) => {
@@ -522,7 +545,7 @@ export function PostureDiagnosticForm() {
                   className={`block min-h-16 cursor-pointer rounded-2xl border p-4 transition-all has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-sage-600 ${
                     selected
                       ? "border-sage-600 bg-sage-50 ring-1 ring-sage-600"
-                      : "border-border bg-surface hover:border-sage-200 hover:bg-surface-soft/60"
+                      : "border-charcoal/10 bg-white/80 hover:border-sage-500/40 hover:bg-sand/50"
                   }`}
                 >
                   <input
@@ -533,10 +556,10 @@ export function PostureDiagnosticForm() {
                     onChange={() => setActivityLevel(option.value)}
                     className="sr-only"
                   />
-                  <span className="block font-display text-sm font-bold text-ink-900">
+                  <span className="block font-sans text-sm font-semibold text-charcoal">
                     {option.label}
                   </span>
-                  <span className="mt-1 block text-xs text-ink-500">{option.hint}</span>
+                  <span className="mt-1 block text-xs text-warm-gray">{option.hint}</span>
                 </label>
               );
             })}
@@ -544,18 +567,18 @@ export function PostureDiagnosticForm() {
         </fieldset>
       ) : null}
 
-      {/* Étape 5 */}
+      {/* Step 5 */}
       {step === 5 ? (
         <fieldset>
           <legend
             ref={legendRef}
             tabIndex={-1}
-            className="font-display text-xl font-bold text-ink-900 focus:outline-none sm:text-2xl"
+            className="font-serif text-2xl font-medium text-charcoal focus:outline-none sm:text-3xl"
           >
-            À quel moment ressentez-vous le plus d&apos;inconfort ?
+            When do you notice discomfort the most?
           </legend>
-          <p className="mt-1.5 text-sm text-ink-500">
-            Dernière étape avant la création de votre routine personnalisée.
+          <p className="mt-1.5 text-sm text-warm-gray">
+            Final question before we generate your personalized stretching routine.
           </p>
           <div className="mt-6 grid gap-3 sm:grid-cols-2">
             {TIMING_OPTIONS.map((option) => {
@@ -566,7 +589,7 @@ export function PostureDiagnosticForm() {
                   className={`block min-h-16 cursor-pointer rounded-2xl border p-4 transition-all has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-sage-600 ${
                     selected
                       ? "border-sage-600 bg-sage-50 ring-1 ring-sage-600"
-                      : "border-border bg-surface hover:border-sage-200 hover:bg-surface-soft/60"
+                      : "border-charcoal/10 bg-white/80 hover:border-sage-500/40 hover:bg-sand/50"
                   }`}
                 >
                   <input
@@ -577,10 +600,10 @@ export function PostureDiagnosticForm() {
                     onChange={() => setPainTiming(option.value)}
                     className="sr-only"
                   />
-                  <span className="block font-display text-sm font-bold text-ink-900">
+                  <span className="block font-sans text-sm font-semibold text-charcoal">
                     {option.label}
                   </span>
-                  <span className="mt-1 block text-xs text-ink-500">{option.hint}</span>
+                  <span className="mt-1 block text-xs text-warm-gray">{option.hint}</span>
                 </label>
               );
             })}
@@ -597,41 +620,37 @@ export function PostureDiagnosticForm() {
         </div>
       ) : null}
 
-      {/* Actions navigation */}
-      <div className="mt-8 flex items-center justify-between gap-4 border-t border-border pt-6">
+      <div className="mt-8 flex items-center justify-between gap-4 border-t border-charcoal/8 pt-6">
         <button
           type="button"
           onClick={() => goToStep(Math.max(1, step - 1))}
           disabled={step === 1 || loading}
-          className="inline-flex min-h-12 items-center gap-2 rounded-xl border border-border bg-surface px-4 py-2.5 text-sm font-medium text-ink-700 transition-colors hover:bg-surface-soft disabled:cursor-not-allowed disabled:opacity-40"
+          className="btn-secondary min-h-12 px-5 disabled:cursor-not-allowed disabled:opacity-40"
         >
           <ArrowLeft className="h-4 w-4" aria-hidden="true" />
-          <span>Précédent</span>
+          <span>Previous</span>
         </button>
 
         {step < TOTAL_STEPS ? (
-          <button
-            type="submit"
-            className="inline-flex min-h-12 items-center gap-2 rounded-xl bg-sage-600 px-6 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-sage-700"
-          >
-            <span>Suivant</span>
+          <button type="submit" className="btn-primary min-h-12 px-6">
+            <span>Next</span>
             <ArrowRight className="h-4 w-4" aria-hidden="true" />
           </button>
         ) : (
           <button
             type="submit"
             disabled={loading}
-            className="inline-flex min-h-12 items-center gap-2 rounded-xl bg-sage-600 px-6 py-3 text-sm font-semibold text-white shadow-xs transition-colors hover:bg-sage-700 disabled:cursor-not-allowed disabled:opacity-60"
+            className="btn-primary min-h-12 px-6 disabled:cursor-not-allowed disabled:opacity-60"
           >
             {loading ? (
               <>
                 <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />
-                <span>Création de votre routine...</span>
+                <span>Building your routine...</span>
               </>
             ) : (
               <>
                 <Sparkles className="h-4 w-4" aria-hidden="true" />
-                <span>Générer ma routine personnalisée</span>
+                <span>Generate my personalized routine</span>
               </>
             )}
           </button>

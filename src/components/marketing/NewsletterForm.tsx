@@ -9,7 +9,7 @@ interface NewsletterFormProps {
 }
 
 export function NewsletterForm({
-  source = "accueil",
+  source = "home",
   compact = false,
 }: NewsletterFormProps) {
   const emailInputId = useId();
@@ -24,9 +24,7 @@ export function NewsletterForm({
     if (!input) return true;
     if (!input.validity.valid) {
       setStatus("error");
-      setMessage(
-        "Veuillez saisir une adresse e-mail valide (ex. vous@exemple.fr)."
-      );
+      setMessage("Please enter a valid email address (e.g., you@example.com).");
       return false;
     }
     return true;
@@ -56,7 +54,7 @@ export function NewsletterForm({
 
       if (!response.ok) {
         setStatus("error");
-        setMessage(data.error || "Impossible d'enregistrer votre inscription.");
+        setMessage(data.error || "Unable to complete your subscription.");
         inputRef.current?.focus();
         return;
       }
@@ -64,12 +62,12 @@ export function NewsletterForm({
       setStatus("success");
       setMessage(
         data.message ||
-          "Merci ! Vous recevrez nos prochains guides ergonomiques chaque dimanche."
+          "Thank you! You will receive our next ergonomics guide this Sunday."
       );
       setEmail("");
     } catch {
       setStatus("error");
-      setMessage("Erreur réseau temporaire. Réessayez dans un instant.");
+      setMessage("Temporary network error. Please try again in a moment.");
     }
   }
 
@@ -88,7 +86,7 @@ export function NewsletterForm({
       <div className="relative mx-auto max-w-2xl text-center">
         <span className="glass-pill inline-flex items-center gap-2 rounded-full px-3.5 py-1.5 text-[11px] font-medium uppercase tracking-[0.18em] text-sage-600">
           <Mail className="h-3.5 w-3.5" strokeWidth={1.6} aria-hidden="true" />
-          <span>Lettre du dimanche · Zéro spam</span>
+          <span>Sunday dispatch · Zero spam</span>
         </span>
 
         <h2
@@ -97,13 +95,13 @@ export function NewsletterForm({
             compact ? "text-2xl sm:text-3xl" : "text-3xl sm:text-4xl"
           }`}
         >
-          Une routine dos &amp; un repère{" "}
-          <span className="italic text-sage-600">ergonomique</span> chaque semaine
+          One back routine &amp; one{" "}
+          <span className="italic text-sage-600">ergonomic</span> cue every Sunday
         </h2>
 
         <p className="mx-auto mt-3.5 max-w-xl text-sm leading-relaxed text-warm-gray sm:text-base">
-          Des micro-pratiques de 5 minutes, des checklists de réglage de poste
-          et nos nouveaux dossiers vérifiés pour habiter vos journées sans tension.
+          Short 5-minute mobility practices, desk setup checklists, and
+          evidence-based guides to move through your workday without tension.
         </p>
 
         {status === "success" ? (
@@ -129,7 +127,7 @@ export function NewsletterForm({
             noValidate
           >
             <label htmlFor={emailInputId} className="sr-only">
-              Votre adresse e-mail
+              Your email address
             </label>
             <input
               ref={inputRef}
@@ -142,7 +140,7 @@ export function NewsletterForm({
               autoCapitalize="none"
               spellCheck={false}
               enterKeyHint="send"
-              placeholder="vous@exemple.fr"
+              placeholder="you@example.com"
               value={email}
               onChange={(e) => {
                 setEmail(e.target.value);
@@ -166,7 +164,7 @@ export function NewsletterForm({
               className="btn-primary min-h-12 shrink-0 px-6 disabled:cursor-not-allowed disabled:opacity-60"
             >
               <span>
-                {status === "submitting" ? "Inscription..." : "Rejoindre"}
+                {status === "submitting" ? "Subscribing..." : "Subscribe"}
               </span>
               <ArrowRight className="h-4 w-4" aria-hidden="true" />
             </button>
@@ -185,13 +183,12 @@ export function NewsletterForm({
         ) : null}
 
         <p className="mt-4 text-xs text-warm-gray">
-          Désinscription en un clic. Vos données restent confidentielles
-          conformément à notre{" "}
+          Unsubscribe in one click. Your data stays private under our{" "}
           <a
-            href="/politique-de-confidentialite"
+            href="/privacy-policy"
             className="underline decoration-sage-500/50 underline-offset-4 hover:text-sage-600"
           >
-            politique de confidentialité
+            privacy policy
           </a>
           .
         </p>

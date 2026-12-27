@@ -51,9 +51,9 @@ export function TableOfContents({ headings }: TableOfContentsProps) {
       <details className="glass-card mb-8 rounded-2xl p-4 lg:hidden">
         <summary className="flex cursor-pointer list-none items-center gap-2 text-xs font-semibold uppercase tracking-[0.16em] text-sage-600">
           <List className="h-4 w-4" aria-hidden="true" />
-          <span>Sommaire de l&apos;article</span>
+          <span>Table of contents</span>
         </summary>
-        <nav aria-label="Sommaire de l'article" className="mt-3 border-t border-charcoal/8 pt-3">
+        <nav aria-label="Table of contents" className="mt-3 border-t border-charcoal/8 pt-3">
           <ul className="space-y-2 text-sm">
             {headings.map((heading) => (
               <li
@@ -72,11 +72,11 @@ export function TableOfContents({ headings }: TableOfContentsProps) {
         </nav>
       </details>
 
-      <aside className="hidden lg:block" aria-label="Sommaire de l'article">
+      <aside className="hidden lg:block" aria-label="Table of contents">
         <div className="glass-card sticky top-24 rounded-3xl p-6">
           <div className="flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.18em] text-sage-600">
             <List className="h-4 w-4" aria-hidden="true" />
-            <span>Dans cet article</span>
+            <span>In this article</span>
           </div>
           <nav className="mt-4">
             <ul className="space-y-2 border-l border-charcoal/10 text-sm">

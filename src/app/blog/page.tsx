@@ -9,23 +9,23 @@ import { AdSlot } from "@/components/marketing/AdSlot";
 import { NewsletterForm } from "@/components/marketing/NewsletterForm";
 
 export const metadata: Metadata = {
-  title: "Blog — Guides Ergonomie, Posture et Bien-être Dorsal",
+  title: "Blog — Ergonomics, Posture & Back Well-Being Guides",
   description:
-    "Tous les dossiers AuraPosture classés par thématique : aménagement de bureau, sommeil et colonne vertébrale, sport préventif et choix d'équipement ergonomique.",
+    "Browse all AuraPosture guides by topic: desk ergonomics, spinal sleep alignment, preventive mobility, and objective ergonomic gear reviews.",
   alternates: {
     canonical: "/blog",
   },
 };
 
 interface BlogPageProps {
-  searchParams: Promise<{ categorie?: string }>;
+  searchParams: Promise<{ category?: string }>;
 }
 
 export default async function BlogPage({ searchParams }: BlogPageProps) {
   const resolvedSearchParams = await searchParams;
   const allPosts = getAllPosts();
 
-  const rawCategory = resolvedSearchParams.categorie?.toLowerCase() ?? "";
+  const rawCategory = resolvedSearchParams.category?.toLowerCase() ?? "";
   const validCategory = getCategoryBySlug(rawCategory);
   const activeCategory: CategorySlug | undefined = validCategory?.slug;
 
@@ -45,7 +45,7 @@ export default async function BlogPage({ searchParams }: BlogPageProps) {
     <div className="mx-auto max-w-6xl px-4 py-12 sm:px-6 lg:px-8">
       <Breadcrumbs
         items={[
-          { label: "Accueil", href: "/" },
+          { label: "Home", href: "/" },
           { label: "Blog", href: activeCategory ? "/blog" : undefined },
           ...(validCategory ? [{ label: validCategory.label }] : []),
         ]}
@@ -53,27 +53,25 @@ export default async function BlogPage({ searchParams }: BlogPageProps) {
 
       <header className="mb-10 max-w-3xl">
         <p className="text-xs font-semibold uppercase tracking-[0.18em] text-sage-600">
-          Journal AuraPosture
+          AuraPosture Journal
         </p>
         <h1 className="mt-2 font-serif text-4xl font-medium text-charcoal sm:text-5xl">
           {validCategory ? (
             <>
-              Guides{" "}
-              <span className="italic text-sage-600">
-                « {validCategory.label} »
-              </span>
+              <span className="italic text-sage-600">{validCategory.label}</span>{" "}
+              guides
             </>
           ) : (
             <>
-              Tous nos guides{" "}
-              <span className="italic text-sage-600">ergonomie &amp; posture</span>
+              All ergonomics &amp;{" "}
+              <span className="italic text-sage-600">posture</span> guides
             </>
           )}
         </h1>
         <p className="mt-4 text-base leading-relaxed text-warm-gray">
           {validCategory
             ? validCategory.description
-            : "Des dossiers pratiques et structurés pour aménager votre espace, soulager les tensions du quotidien et bâtir des habitudes posturales durables."}
+            : "Structured, practical dossiers to set up your workspace, ease daily stiffness, and build lasting spinal habits."}
         </p>
       </header>
 
@@ -90,27 +88,21 @@ export default async function BlogPage({ searchParams }: BlogPageProps) {
           ))}
         </div>
       ) : (
-        <div className="rounded-3xl border border-border bg-surface p-10 text-center">
-          <h2 className="font-display text-xl font-bold text-ink-900">
-            Nouveaux articles « {validCategory?.label} » en préparation
+        <div className="glass-card rounded-3xl p-10 text-center">
+          <h2 className="font-serif text-2xl font-medium text-charcoal">
+            New “{validCategory?.label}” guides are on the way
           </h2>
-          <p className="mx-auto mt-2 max-w-lg text-sm leading-relaxed text-ink-500">
-            Notre rédaction prépare actuellement des guides détaillés pour cette
-            catégorie. En attendant, découvrez nos autres dossiers ou faites le
-            point sur votre posture.
+          <p className="mx-auto mt-2 max-w-lg text-sm leading-relaxed text-warm-gray">
+            Our editorial team is putting the finishing touches on upcoming
+            articles in this category. In the meantime, explore our other guides
+            or run your personalized posture check.
           </p>
           <div className="mt-6 flex flex-wrap justify-center gap-3">
-            <Link
-              href="/blog"
-              className="rounded-full bg-sage-600 px-5 py-2.5 text-sm font-semibold text-white hover:bg-sage-700"
-            >
-              Voir tous les articles
+            <Link href="/blog" className="btn-primary">
+              View all articles
             </Link>
-            <Link
-              href="/diagnostic-posture"
-              className="rounded-full border border-border bg-surface px-5 py-2.5 text-sm font-semibold text-ink-900 hover:bg-sage-50"
-            >
-              Faire le diagnostic posture
+            <Link href="/posture-check" className="btn-secondary">
+              Take the Posture Check
             </Link>
           </div>
         </div>

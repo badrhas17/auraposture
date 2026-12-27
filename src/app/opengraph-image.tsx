@@ -1,6 +1,6 @@
 import { ImageResponse } from "next/og";
 
-export const alt = "AuraPosture — Ergonomie, posture au quotidien et bien-être dorsal";
+export const alt = "AuraPosture — Everyday Ergonomics, Posture & Back Well-Being";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
@@ -32,7 +32,7 @@ export default function OpenGraphImage() {
               width: "52px",
               height: "52px",
               borderRadius: "14px",
-              backgroundColor: "#4a664d",
+              backgroundColor: "#5f6f5c",
               display: "flex",
               alignItems: "center",
               justifyContent: "center",
@@ -47,7 +47,7 @@ export default function OpenGraphImage() {
             style={{
               fontSize: "34px",
               fontWeight: 700,
-              color: "#1f2421",
+              color: "#2c2e2b",
             }}
           >
             AuraPosture
@@ -58,22 +58,23 @@ export default function OpenGraphImage() {
           <div
             style={{
               fontSize: "58px",
-              fontWeight: 700,
+              fontWeight: 600,
               lineHeight: 1.12,
-              color: "#1f2421",
+              color: "#2c2e2b",
               maxWidth: "960px",
             }}
           >
-            Ergonomie, posture au quotidien et bien-être dorsal.
+            Everyday ergonomics, posture &amp; back well-being.
           </div>
           <div
             style={{
               fontSize: "28px",
-              color: "#5c6760",
+              color: "#6b6e68",
               maxWidth: "880px",
+              fontFamily: "system-ui, sans-serif",
             }}
           >
-            Guides pratiques · Bureau · Sommeil · Sport · Diagnostic Posture gratuit
+            Practical guides · Desk · Sleep · Fitness · Free Posture Check
           </div>
         </div>
 
@@ -82,7 +83,8 @@ export default function OpenGraphImage() {
             display: "flex",
             fontSize: "22px",
             fontWeight: 600,
-            color: "#4a664d",
+            color: "#5f6f5c",
+            fontFamily: "system-ui, sans-serif",
           }}
         >
           aurapostura.com

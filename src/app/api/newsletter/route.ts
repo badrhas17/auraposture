@@ -6,7 +6,7 @@ const NewsletterSchema = z.object({
   email: z
     .string()
     .trim()
-    .email("Veuillez saisir une adresse e-mail valide.")
+    .email("Please enter a valid email address.")
     .max(254),
   source: z.string().trim().max(80).optional(),
 });
@@ -17,7 +17,7 @@ export async function POST(request: Request) {
     body = await request.json();
   } catch {
     return NextResponse.json(
-      { error: "Requête JSON invalide." },
+      { error: "Invalid JSON request." },
       { status: 400 }
     );
   }
@@ -28,7 +28,7 @@ export async function POST(request: Request) {
       {
         error:
           parsed.error.issues[0]?.message ||
-          "Veuillez saisir une adresse e-mail valide.",
+          "Please enter a valid email address.",
       },
       { status: 400 }
     );
@@ -44,7 +44,7 @@ export async function POST(request: Request) {
       return NextResponse.json({
         ok: true,
         storageMode: result.storageMode,
-        message: "Cette adresse est déjà inscrite à la lettre AuraPosture.",
+        message: "This email address is already subscribed to AuraPosture.",
       });
     }
 
@@ -52,14 +52,14 @@ export async function POST(request: Request) {
       ok: true,
       storageMode: result.storageMode,
       message:
-        "Inscription confirmée ! Rendez-vous dimanche pour votre prochain guide ergonomie.",
+        "You're subscribed! Look out for your next ergonomics guide this Sunday.",
     });
   } catch (error) {
-    console.error("[API newsletter] Erreur Firestore :", error);
+    console.error("[API newsletter] Firestore error:", error);
     return NextResponse.json(
       {
         error:
-          "Impossible d'enregistrer votre inscription pour le moment. Réessayez plus tard.",
+          "Unable to complete your subscription right now. Please try again later.",
       },
       { status: 500 }
     );
