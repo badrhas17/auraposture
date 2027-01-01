@@ -1,4 +1,4 @@
-# AuraPosture
+# AuraPostura
 
 Independent publication dedicated to everyday ergonomics, posture, back well-being, and workstation design — deployed for free on **Vercel (Hobby plan)** via GitHub with Google's native web & AI ecosystem.
 

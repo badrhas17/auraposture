@@ -5,7 +5,7 @@ import { Breadcrumbs } from "@/components/layout/Breadcrumbs";
 export const metadata: Metadata = {
   title: "Privacy Policy",
   description:
-    "AuraPosture privacy policy and cookie disclosures covering GDPR, CCPA, Google Analytics 4, Google AdSense, Google Gemini API, and Cloud Firestore.",
+    "AuraPostura privacy policy and cookie disclosures covering GDPR, CCPA, Google Analytics 4, Google AdSense, Google Gemini API, and Cloud Firestore.",
   alternates: {
     canonical: "/privacy-policy",
   },
@@ -61,7 +61,7 @@ export default function PrivacyPolicyPage() {
 
         <h2>2. Advertising &amp; Google AdSense Cookies</h2>
         <p>
-          AuraPosture may display advertisements through{" "}
+          AuraPostura may display advertisements through{" "}
           <strong>Google AdSense</strong> to help keep our guides and tools
           free to access.
         </p>

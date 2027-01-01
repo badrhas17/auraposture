@@ -28,7 +28,7 @@ export function Header() {
           aria-label={`${SITE_CONFIG.name} — Back to home`}
         >
           <span className="font-serif text-2xl font-medium tracking-tight text-charcoal transition-colors group-hover:text-sage-600 sm:text-[1.75rem]">
-            Aura<span className="italic text-sage-600">Posture</span>
+            Aura<span className="italic text-sage-600">Postura</span>
           </span>
           <span className="mt-0.5 text-[10px] uppercase tracking-[0.22em] text-warm-gray">
             Ergonomics &amp; Well-Being

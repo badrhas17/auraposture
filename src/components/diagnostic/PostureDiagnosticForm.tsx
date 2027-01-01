@@ -167,7 +167,7 @@ export function PostureDiagnosticForm() {
     if (!result) return;
     const { routine } = result;
     const text = [
-      `AuraPosture — ${routine.postureProfile}`,
+      `AuraPostura — ${routine.postureProfile}`,
       routine.summary,
       "",
       "STRETCHING ROUTINE:",

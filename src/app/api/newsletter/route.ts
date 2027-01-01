@@ -44,7 +44,7 @@ export async function POST(request: Request) {
       return NextResponse.json({
         ok: true,
         storageMode: result.storageMode,
-        message: "This email address is already subscribed to AuraPosture.",
+        message: "This email address is already subscribed to AuraPostura.",
       });
     }
 

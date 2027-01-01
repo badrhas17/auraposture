@@ -5,7 +5,7 @@ import { Breadcrumbs } from "@/components/layout/Breadcrumbs";
 export const metadata: Metadata = {
   title: "Legal Notice",
   description:
-    "Legal notice for AuraPosture: publisher details, Vercel hosting information, intellectual property, and medical disclaimer.",
+    "Legal notice for AuraPostura: publisher details, Vercel hosting information, intellectual property, and medical disclaimer.",
   alternates: {
     canonical: "/legal-notice",
   },
@@ -44,7 +44,7 @@ export default function LegalNoticePage() {
             <a href={`mailto:${SITE_CONFIG.email}`}>{SITE_CONFIG.email}</a>
           </li>
           <li>
-            <strong>Editorial team:</strong> AuraPosture Independent Editorial
+            <strong>Editorial team:</strong> AuraPostura Independent Editorial
             Desk
           </li>
         </ul>
@@ -80,14 +80,14 @@ export default function LegalNoticePage() {
         <h2>4. Intellectual Property</h2>
         <p>
           All articles, original imagery, brand assets, and layouts published on
-          AuraPosture are protected under applicable copyright laws. Any
+          AuraPostura are protected under applicable copyright laws. Any
           reproduction or redistribution without prior written consent is
           prohibited.
         </p>
 
         <h2>5. External Links &amp; Advertising</h2>
         <p>
-          AuraPosture may contain links to third-party resources as well as
+          AuraPostura may contain links to third-party resources as well as
           advertising placements (including Google AdSense). We do not control
           external websites and assume no liability for their content or
           practices.

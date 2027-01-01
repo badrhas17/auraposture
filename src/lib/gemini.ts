@@ -204,7 +204,7 @@ export async function generatePostureRoutine(input: PostureDiagnosticInput): Pro
 
   const painList = input.painAreas.map((area) => LABELS.painAreas[area]).join(", ");
 
-  const prompt = `You are a workplace ergonomics and posture-prevention specialist writing for the independent wellness publication AuraPosture.
+  const prompt = `You are a workplace ergonomics and posture-prevention specialist writing for the independent wellness publication AuraPostura.
 Analyze the user profile below and design a gentle, safe, personalized stretching routine in clear, natural English (avoid clinical diagnoses and overly complex medical jargon).
 
 User profile:

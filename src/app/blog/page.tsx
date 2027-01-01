@@ -11,7 +11,7 @@ import { NewsletterForm } from "@/components/marketing/NewsletterForm";
 export const metadata: Metadata = {
   title: "Blog — Ergonomics, Posture & Back Well-Being Guides",
   description:
-    "Browse all AuraPosture guides by topic: desk ergonomics, spinal sleep alignment, preventive mobility, and objective ergonomic gear reviews.",
+    "Browse all AuraPostura guides by topic: desk ergonomics, spinal sleep alignment, preventive mobility, and objective ergonomic gear reviews.",
   alternates: {
     canonical: "/blog",
   },
@@ -53,7 +53,7 @@ export default async function BlogPage({ searchParams }: BlogPageProps) {
 
       <header className="mb-10 max-w-3xl">
         <p className="text-xs font-semibold uppercase tracking-[0.18em] text-sage-600">
-          AuraPosture Journal
+          AuraPostura Journal
         </p>
         <h1 className="mt-2 font-serif text-4xl font-medium text-charcoal sm:text-5xl">
           {validCategory ? (

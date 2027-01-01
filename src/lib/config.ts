@@ -9,7 +9,7 @@ function resolveSiteUrl(): string {
 }
 
 export const SITE_CONFIG = {
-  name: "AuraPosture",
+  name: "AuraPostura",
   tagline: "Everyday Ergonomics, Posture & Back Well-Being",
   description:
     "Biomechanics-informed guides to relieve neck and back tension, set up an ergonomic workstation, and build sustainable posture habits across desk work, sleep, and movement.",

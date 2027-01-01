@@ -11,7 +11,7 @@ export function Footer() {
           <div className="md:col-span-2">
             <Link href="/" className="inline-flex flex-col leading-none">
               <span className="font-serif text-2xl font-medium tracking-tight text-charcoal">
-                Aura<span className="italic text-sage-600">Posture</span>
+                Aura<span className="italic text-sage-600">Postura</span>
               </span>
               <span className="mt-1 text-[10px] uppercase tracking-[0.22em] text-warm-gray">
                 Ergonomics &amp; Well-Being
@@ -21,7 +21,7 @@ export function Footer() {
               {SITE_CONFIG.description}
             </p>
             <p className="mt-4 max-w-md text-xs leading-relaxed text-warm-gray/90">
-              Health notice: content published on AuraPosture is for educational
+              Health notice: content published on AuraPostura is for educational
               and preventive wellness purposes only and does not substitute for
               professional medical advice or physical therapy.
             </p>
@@ -63,7 +63,7 @@ export function Footer() {
                   href="/about"
                   className="transition-colors hover:text-sage-600"
                 >
-                  About AuraPosture
+                  About AuraPostura
                 </Link>
               </li>
               <li>

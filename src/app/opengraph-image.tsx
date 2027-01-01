@@ -1,6 +1,6 @@
 import { ImageResponse } from "next/og";
 
-export const alt = "AuraPosture — Everyday Ergonomics, Posture & Back Well-Being";
+export const alt = "AuraPostura — Everyday Ergonomics, Posture & Back Well-Being";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
@@ -50,7 +50,7 @@ export default function OpenGraphImage() {
               color: "#2c2e2b",
             }}
           >
-            AuraPosture
+            AuraPostura
           </span>
         </div>
 

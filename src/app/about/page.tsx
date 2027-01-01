@@ -5,9 +5,9 @@ import { Breadcrumbs } from "@/components/layout/Breadcrumbs";
 import { NewsletterForm } from "@/components/marketing/NewsletterForm";
 
 export const metadata: Metadata = {
-  title: "About AuraPosture",
+  title: "About AuraPostura",
   description:
-    "Learn about AuraPosture's mission: making desk ergonomics, spinal health, and daily posture habits clear, practical, and grounded in biomechanics.",
+    "Learn about AuraPostura's mission: making desk ergonomics, spinal health, and daily posture habits clear, practical, and grounded in biomechanics.",
   alternates: {
     canonical: "/about",
   },
@@ -29,7 +29,7 @@ export default function AboutPage() {
           <span className="italic text-sage-600">practical</span>, and calming for everyday life
         </h1>
         <p className="mt-4 text-base leading-relaxed text-warm-gray sm:text-lg">
-          AuraPosture is an independent publication dedicated to everyday
+          AuraPostura is an independent publication dedicated to everyday
           posture, healthy workstation design, and relieving neck and back
           tension through simple, sustainable habits.
         </p>
@@ -71,7 +71,7 @@ export default function AboutPage() {
       </div>
 
       <section className="prose prose-auraposture mt-12 max-w-none">
-        <h2>Why AuraPosture exists</h2>
+        <h2>Why AuraPostura exists</h2>
         <p>
           Remote work and screen-centered careers have made prolonged sitting
           nearly universal. When neck tightness or lower-back fatigue creeps in,
@@ -79,7 +79,7 @@ export default function AboutPage() {
           small adjustments that genuinely make a difference.
         </p>
         <p>
-          At AuraPosture, we champion a realistic philosophy: good posture is
+          At AuraPostura, we champion a realistic philosophy: good posture is
           not a rigid, frozen pose held for eight hours. It is the interplay of
           a properly adjusted workstation, supportive overnight alignment, and
           gentle movement sprinkled throughout the day.
