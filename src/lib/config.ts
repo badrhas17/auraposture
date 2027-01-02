@@ -26,6 +26,13 @@ export const GOOGLE_INTEGRATIONS = {
   adsenseId: process.env.NEXT_PUBLIC_ADSENSE_ID?.trim() || "",
 } as const;
 
+export const COMMENTS_CONFIG = {
+  giscusRepo: process.env.NEXT_PUBLIC_GISCUS_REPO?.trim() || "badrhas17/auraposture",
+  giscusRepoId: process.env.NEXT_PUBLIC_GISCUS_REPO_ID?.trim() || "",
+  giscusCategory: process.env.NEXT_PUBLIC_GISCUS_CATEGORY?.trim() || "Announcements",
+  giscusCategoryId: process.env.NEXT_PUBLIC_GISCUS_CATEGORY_ID?.trim() || "",
+} as const;
+
 export interface CategoryMeta {
   slug: "desk" | "sleep" | "fitness" | "gear";
   label: "Desk" | "Sleep" | "Fitness" | "Gear";

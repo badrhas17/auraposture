@@ -16,6 +16,7 @@ import { RelatedPosts } from "@/components/blog/RelatedPosts";
 import { mdxComponents } from "@/components/blog/MdxComponents";
 import { AdSlot } from "@/components/marketing/AdSlot";
 import { NewsletterForm } from "@/components/marketing/NewsletterForm";
+import { CommentsSection } from "@/components/blog/CommentsSection";
 import { JsonLd } from "@/components/seo/JsonLd";
 
 export const revalidate = 3600;
@@ -221,6 +222,8 @@ export default async function ArticlePage({ params }: ArticlePageProps) {
               physician or physical therapist if you have acute or persistent
               pain.
             </div>
+
+            <CommentsSection slug={post.slug} />
           </div>
 
           <div className="hidden lg:col-span-4 lg:block">

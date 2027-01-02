@@ -129,6 +129,95 @@ export async function savePostureDiagnosticLog(payload: {
       createdAt: FieldValue.serverTimestamp(),
     });
   } catch (error) {
-    console.warn("[Firestore] Impossible d'enregistrer le diagnostic anonymisé :", error);
+    console.warn("[Firestore] Unable to log anonymized diagnostic:", error);
   }
+}
+
+export interface ArticleCommentRecord {
+  id: string;
+  slug: string;
+  authorName: string;
+  body: string;
+  createdAt: string;
+}
+
+export async function listArticleComments(slug: string): Promise<{
+  comments: ArticleCommentRecord[];
+  storageMode: "firestore" | "unconfigured";
+}> {
+  const db = getFirestoreDb();
+  if (!db) {
+    return { comments: [], storageMode: "unconfigured" };
+  }
+
+  try {
+    const snapshot = await db
+      .collection("comments")
+      .where("slug", "==", slug)
+      .where("status", "==", "approved")
+      .orderBy("createdAt", "desc")
+      .limit(50)
+      .get();
+
+    const comments: ArticleCommentRecord[] = snapshot.docs.map((doc) => {
+      const data = doc.data();
+      const ts = data.createdAt?.toDate?.() as Date | undefined;
+      return {
+        id: doc.id,
+        slug: String(data.slug || slug),
+        authorName: String(data.authorName || "Reader"),
+        body: String(data.body || ""),
+        createdAt: ts ? ts.toISOString() : new Date().toISOString(),
+      };
+    });
+
+    return { comments, storageMode: "firestore" };
+  } catch (error) {
+    console.warn("[Firestore] Unable to load article comments:", error);
+    return { comments: [], storageMode: "firestore" };
+  }
+}
+
+export async function saveArticleComment(input: {
+  slug: string;
+  authorName: string;
+  body: string;
+}): Promise<{
+  comment: ArticleCommentRecord;
+  storageMode: "firestore" | "unconfigured";
+}> {
+  const db = getFirestoreDb();
+  const nowIso = new Date().toISOString();
+
+  if (!db) {
+    return {
+      comment: {
+        id: `preview-${Date.now()}`,
+        slug: input.slug,
+        authorName: input.authorName,
+        body: input.body,
+        createdAt: nowIso,
+      },
+      storageMode: "unconfigured",
+    };
+  }
+
+  const docRef = await db.collection("comments").add({
+    slug: input.slug,
+    authorName: input.authorName,
+    body: input.body,
+    status: "approved",
+    createdAt: FieldValue.serverTimestamp(),
+  });
+
+  return {
+    comment: {
+      id: docRef.id,
+      slug: input.slug,
+      authorName: input.authorName,
+      body: input.body,
+      createdAt: nowIso,
+    },
+    storageMode: "firestore",
+  };
 }
