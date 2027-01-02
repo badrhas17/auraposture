@@ -16,7 +16,6 @@ import { RelatedPosts } from "@/components/blog/RelatedPosts";
 import { mdxComponents, PostureCheckCta } from "@/components/blog/MdxComponents";
 import { ReadingProgressBar } from "@/components/blog/ReadingProgressBar";
 import { ArticleShareBar } from "@/components/blog/ArticleShareBar";
-import { AuthorBioBox } from "@/components/blog/AuthorBioBox";
 import { AdSlot } from "@/components/marketing/AdSlot";
 import { NewsletterForm } from "@/components/marketing/NewsletterForm";
 import { CommentsSection } from "@/components/blog/CommentsSection";
@@ -112,9 +111,9 @@ export default async function ArticlePage({ params }: ArticlePageProps) {
       "@id": canonicalUrl,
     },
     author: {
-      "@type": "Person",
+      "@type": "Organization",
       name: post.author,
-      jobTitle: post.authorRole,
+      url: SITE_CONFIG.url,
     },
     publisher: {
       "@type": "Organization",
@@ -221,8 +220,6 @@ export default async function ArticlePage({ params }: ArticlePageProps) {
             {post.slug !== "5-minute-desk-mobility-thoracic-stretching-routine" ? (
               <PostureCheckCta />
             ) : null}
-
-            <AuthorBioBox author={post.author} role={post.authorRole} />
 
             {post.tags.length > 0 ? (
               <div className="mt-8 flex flex-wrap items-center gap-2 border-t border-charcoal/8 pt-6">
