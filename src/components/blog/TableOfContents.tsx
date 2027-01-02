@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { List } from "lucide-react";
-import type { TocHeading } from "@/lib/posts";
+import type { TocHeading } from "@/lib/post-types";
 
 interface TableOfContentsProps {
   headings: TocHeading[];

@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { Calendar, Clock, User } from "lucide-react";
+import { Calendar, Clock, RefreshCw, User } from "lucide-react";
 import { getCategoryBySlug, SITE_CONFIG } from "@/lib/config";
 import {
   formatDateEn,
@@ -13,7 +13,10 @@ import {
 import { Breadcrumbs } from "@/components/layout/Breadcrumbs";
 import { TableOfContents } from "@/components/blog/TableOfContents";
 import { RelatedPosts } from "@/components/blog/RelatedPosts";
-import { mdxComponents } from "@/components/blog/MdxComponents";
+import { mdxComponents, PostureCheckCta } from "@/components/blog/MdxComponents";
+import { ReadingProgressBar } from "@/components/blog/ReadingProgressBar";
+import { ArticleShareBar } from "@/components/blog/ArticleShareBar";
+import { AuthorBioBox } from "@/components/blog/AuthorBioBox";
 import { AdSlot } from "@/components/marketing/AdSlot";
 import { NewsletterForm } from "@/components/marketing/NewsletterForm";
 import { CommentsSection } from "@/components/blog/CommentsSection";
@@ -92,13 +95,15 @@ export default async function ArticlePage({ params }: ArticlePageProps) {
   const category = getCategoryBySlug(post.category);
   const relatedPosts = getRelatedPosts(post.slug, post.category, post.tags, 3);
   const canonicalUrl = `${SITE_CONFIG.url}/blog/${post.slug}`;
+  const coverAbsoluteUrl = `${SITE_CONFIG.url}${post.coverImage}`;
+  const showUpdated = Boolean(post.updatedAt && post.updatedAt !== post.date);
 
   const blogPostingJsonLd = {
     "@context": "https://schema.org",
     "@type": "BlogPosting",
     headline: post.title,
     description: post.description,
-    image: `${SITE_CONFIG.url}${post.coverImage}`,
+    image: coverAbsoluteUrl,
     datePublished: post.date,
     dateModified: post.updatedAt || post.date,
     inLanguage: "en-US",
@@ -124,6 +129,7 @@ export default async function ArticlePage({ params }: ArticlePageProps) {
 
   return (
     <div className="mx-auto max-w-6xl px-4 py-10 sm:px-6 lg:px-8">
+      <ReadingProgressBar />
       <JsonLd data={blogPostingJsonLd} />
 
       <Breadcrumbs
@@ -131,7 +137,7 @@ export default async function ArticlePage({ params }: ArticlePageProps) {
           { label: "Home", href: "/" },
           { label: "Blog", href: "/blog" },
           ...(category
-            ? [{ label: category.label, href: `/blog?category=${category.slug}` }]
+            ? [{ label: category.label, href: `/blog/category/${category.slug}` }]
             : []),
           { label: post.title },
         ]}
@@ -141,7 +147,7 @@ export default async function ArticlePage({ params }: ArticlePageProps) {
         <header className="max-w-3xl">
           {category ? (
             <Link
-              href={`/blog?category=${category.slug}`}
+              href={`/blog/category/${category.slug}`}
               className="inline-flex rounded-full bg-sage-100 px-3 py-1 text-xs font-semibold text-sage-700 hover:bg-sage-200"
             >
               {category.label}
@@ -166,6 +172,15 @@ export default async function ArticlePage({ params }: ArticlePageProps) {
               Published{" "}
               <time dateTime={post.date}>{formatDateEn(post.date)}</time>
             </span>
+            {showUpdated && post.updatedAt ? (
+              <span className="inline-flex items-center gap-1.5">
+                <RefreshCw className="h-3.5 w-3.5 text-sage-600" aria-hidden="true" />
+                Updated{" "}
+                <time dateTime={post.updatedAt}>
+                  {formatDateEn(post.updatedAt)}
+                </time>
+              </span>
+            ) : null}
             <span className="inline-flex items-center gap-1.5">
               <Clock className="h-3.5 w-3.5 text-sage-600" aria-hidden="true" />
               {post.readingLabel}
@@ -195,10 +210,22 @@ export default async function ArticlePage({ params }: ArticlePageProps) {
               <Content components={mdxComponents as Record<string, React.ComponentType<never>>} />
             </div>
 
+            <ArticleShareBar
+              title={post.title}
+              url={canonicalUrl}
+              imageUrl={coverAbsoluteUrl}
+            />
+
             <AdSlot slot="article-bottom" format="auto" />
 
+            {post.slug !== "5-minute-desk-mobility-thoracic-stretching-routine" ? (
+              <PostureCheckCta />
+            ) : null}
+
+            <AuthorBioBox author={post.author} role={post.authorRole} />
+
             {post.tags.length > 0 ? (
-              <div className="mt-10 flex flex-wrap items-center gap-2 border-t border-charcoal/8 pt-6">
+              <div className="mt-8 flex flex-wrap items-center gap-2 border-t border-charcoal/8 pt-6">
                 <span className="text-xs font-semibold uppercase tracking-wider text-warm-gray">
                   Topics:
                 </span>
@@ -226,17 +253,19 @@ export default async function ArticlePage({ params }: ArticlePageProps) {
             <CommentsSection slug={post.slug} />
           </div>
 
-          <div className="hidden lg:col-span-4 lg:block">
+          <div className="hidden lg:col-span-4 lg:block print:hidden">
             <TableOfContents headings={post.headings} />
           </div>
         </div>
       </article>
 
-      <div className="mt-14">
+      <div className="mt-14 print:hidden">
         <NewsletterForm source={`article:${post.slug}`} compact />
       </div>
 
-      <RelatedPosts posts={relatedPosts} />
+      <div className="print:hidden">
+        <RelatedPosts posts={relatedPosts} />
+      </div>
     </div>
   );
 }

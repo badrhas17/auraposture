@@ -210,3 +210,23 @@
 .prose-auraposture td {
   padding: 0.75rem 1rem;
 }
+
+@media print {
+  header,
+  footer,
+  nav[aria-label="Breadcrumb"] {
+    display: none !important;
+  }
+
+  body {
+    background: #ffffff !important;
+    color: #111111 !important;
+  }
+
+  .glass-card {
+    background: #ffffff !important;
+    box-shadow: none !important;
+    border: 1px solid #d4d4d4 !important;
+    backdrop-filter: none !important;
+  }
+}

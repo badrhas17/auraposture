@@ -1,4 +1,4 @@
-import type { PostSummary } from "@/lib/posts";
+import type { PostSummary } from "@/lib/post-types";
 import { ArticleCard } from "./ArticleCard";
 
 interface RelatedPostsProps {

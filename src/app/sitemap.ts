@@ -14,6 +14,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 1.0,
     },
     {
+      url: `${SITE_CONFIG.url}/start-here`,
+      lastModified: now,
+      changeFrequency: "monthly",
+      priority: 0.9,
+    },
+    {
       url: `${SITE_CONFIG.url}/blog`,
       lastModified: now,
       changeFrequency: "weekly",
@@ -24,6 +30,18 @@ export default function sitemap(): MetadataRoute.Sitemap {
       lastModified: now,
       changeFrequency: "monthly",
       priority: 0.9,
+    },
+    {
+      url: `${SITE_CONFIG.url}/desk-calculator`,
+      lastModified: now,
+      changeFrequency: "monthly",
+      priority: 0.9,
+    },
+    {
+      url: `${SITE_CONFIG.url}/desk-checklist`,
+      lastModified: now,
+      changeFrequency: "monthly",
+      priority: 0.85,
     },
     {
       url: `${SITE_CONFIG.url}/about`,
@@ -45,11 +63,15 @@ export default function sitemap(): MetadataRoute.Sitemap {
     },
   ];
 
-  const categoryRoutes: MetadataRoute.Sitemap = CATEGORIES.map((category) => ({
-    url: `${SITE_CONFIG.url}/blog?category=${category.slug}`,
+  // Only include category pages that have at least one published article
+  const nonEmptyCategories = new Set(posts.map((post) => post.category));
+  const categoryRoutes: MetadataRoute.Sitemap = CATEGORIES.filter((category) =>
+    nonEmptyCategories.has(category.slug)
+  ).map((category) => ({
+    url: `${SITE_CONFIG.url}/blog/category/${category.slug}`,
     lastModified: now,
     changeFrequency: "weekly",
-    priority: 0.7,
+    priority: 0.75,
   }));
 
   const postRoutes: MetadataRoute.Sitemap = posts.map((post) => ({

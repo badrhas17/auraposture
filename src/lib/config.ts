@@ -74,7 +74,9 @@ export function getCategoryBySlug(slug: string): CategoryMeta | undefined {
 
 export const NAV_LINKS = [
   { href: "/", label: "Home" },
+  { href: "/start-here", label: "Start Here" },
   { href: "/blog", label: "Blog" },
+  { href: "/desk-calculator", label: "Desk Calculator" },
   { href: "/posture-check", label: "Posture Check" },
   { href: "/about", label: "About" },
 ] as const;

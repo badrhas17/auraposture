@@ -2,7 +2,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { Clock, ArrowUpRight } from "lucide-react";
 import { getCategoryBySlug } from "@/lib/config";
-import { formatDateEn, type PostSummary } from "@/lib/posts";
+import { formatDateEn, type PostSummary } from "@/lib/post-types";
 
 interface ArticleCardProps {
   post: PostSummary;

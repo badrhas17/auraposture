@@ -7,7 +7,7 @@ export function Footer() {
   return (
     <footer className="mt-24 border-t border-charcoal/8 bg-sand/55">
       <div className="mx-auto max-w-6xl px-4 py-16 sm:px-6 lg:px-8">
-        <div className="grid gap-10 md:grid-cols-4">
+        <div className="grid gap-10 md:grid-cols-5">
           <div className="md:col-span-2">
             <Link href="/" className="inline-flex flex-col leading-none">
               <span className="font-serif text-2xl font-medium tracking-tight text-charcoal">
@@ -35,19 +35,27 @@ export function Footer() {
               {CATEGORIES.map((category) => (
                 <li key={category.slug}>
                   <Link
-                    href={`/blog?category=${category.slug}`}
+                    href={`/blog/category/${category.slug}`}
                     className="transition-colors hover:text-sage-600"
                   >
                     {category.label}
                   </Link>
                 </li>
               ))}
+              <li>
+                <Link
+                  href="/start-here"
+                  className="transition-colors hover:text-sage-600"
+                >
+                  Start Here Roadmap
+                </Link>
+              </li>
             </ul>
           </div>
 
           <div>
             <h2 className="font-sans text-xs font-semibold uppercase tracking-[0.18em] text-sage-600">
-              Resources &amp; Legal
+              Free Tools
             </h2>
             <ul className="mt-4 space-y-2.5 text-sm text-charcoal/80">
               <li>
@@ -55,9 +63,41 @@ export function Footer() {
                   href="/posture-check"
                   className="transition-colors hover:text-sage-600"
                 >
-                  Free Posture Check
+                  AI Posture Check
                 </Link>
               </li>
+              <li>
+                <Link
+                  href="/desk-calculator"
+                  className="transition-colors hover:text-sage-600"
+                >
+                  Desk Height Calculator
+                </Link>
+              </li>
+              <li>
+                <Link
+                  href="/desk-checklist"
+                  className="transition-colors hover:text-sage-600"
+                >
+                  10-Point Desk Checklist
+                </Link>
+              </li>
+              <li>
+                <a
+                  href="/feed.xml"
+                  className="transition-colors hover:text-sage-600"
+                >
+                  RSS Feed
+                </a>
+              </li>
+            </ul>
+          </div>
+
+          <div>
+            <h2 className="font-sans text-xs font-semibold uppercase tracking-[0.18em] text-sage-600">
+              Publication
+            </h2>
+            <ul className="mt-4 space-y-2.5 text-sm text-charcoal/80">
               <li>
                 <Link
                   href="/about"

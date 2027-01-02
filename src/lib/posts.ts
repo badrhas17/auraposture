@@ -8,34 +8,11 @@ import * as runtime from "react/jsx-runtime";
 import remarkGfm from "remark-gfm";
 import rehypeSlug from "rehype-slug";
 import type { CategorySlug } from "./config";
+import type { PostFrontmatter, PostSummary, TocHeading } from "./post-types";
+
+export { formatDateEn, type PostFrontmatter, type PostSummary, type TocHeading } from "./post-types";
 
 const POSTS_DIR = path.join(process.cwd(), "content", "posts");
-
-export interface PostFrontmatter {
-  title: string;
-  description: string;
-  date: string;
-  updatedAt?: string;
-  category: CategorySlug;
-  author: string;
-  authorRole: string;
-  coverImage: string;
-  coverAlt: string;
-  tags: string[];
-  featured?: boolean;
-}
-
-export interface TocHeading {
-  id: string;
-  text: string;
-  level: 2 | 3;
-}
-
-export interface PostSummary extends PostFrontmatter {
-  slug: string;
-  readingMinutes: number;
-  readingLabel: string;
-}
 
 export interface CompiledPost extends PostSummary {
   headings: TocHeading[];
@@ -181,12 +158,4 @@ export function getRelatedPosts(
     .sort((a, b) => b.score - a.score)
     .slice(0, limit)
     .map((entry) => entry.post);
-}
-
-export function formatDateEn(isoDate: string): string {
-  return new Intl.DateTimeFormat("en-US", {
-    month: "long",
-    day: "numeric",
-    year: "numeric",
-  }).format(new Date(isoDate));
 }

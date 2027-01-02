@@ -42,6 +42,9 @@ export const metadata: Metadata = {
   publisher: SITE_CONFIG.name,
   alternates: {
     canonical: "/",
+    types: {
+      "application/rss+xml": `${SITE_CONFIG.url}/feed.xml`,
+    },
   },
   openGraph: {
     type: "website",
